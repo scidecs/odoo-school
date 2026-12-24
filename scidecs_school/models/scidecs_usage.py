@@ -156,7 +156,13 @@ class ScidecsUsage(models.AbstractModel):
     @api.model
     def _stats(self):
         """Record counts for this app. Never names, amounts or other business data."""
-        return {}
+        models = {"students": "school.student", "sections": "school.section", "admissions": "school.admission",
+                  "registers": "school.attendance", "lessons": "school.slot", "exams": "school.exam", "fees": "school.fee",
+                  "loans": "school.book.loan", "bus_passes": "school.bus.pass", "hostel_places": "school.bed",
+                  "certificates": "school.certificate"}
+        stats = {key: self.env[model].sudo().search_count([]) for key, model in models.items()}
+        stats["portal_guardians"] = self.env["school.guardian"].sudo().search_count([("partner_id.user_ids", "!=", False)])
+        return stats
 
     # ------------------------------------------------------------------ payload
     @api.model

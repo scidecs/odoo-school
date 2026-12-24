@@ -1,3 +1,873 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Written by scripts/make_security.py -->
 <odoo>
+    <record id="rule_school_year_company" model="ir.rule">
+        <field name="name">School: school.year, own companies</field>
+        <field name="model_id" ref="model_school_year"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_school_term_company" model="ir.rule">
+        <field name="name">School: school.term, own companies</field>
+        <field name="model_id" ref="model_school_term"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_school_room_company" model="ir.rule">
+        <field name="name">School: school.room, own companies</field>
+        <field name="model_id" ref="model_school_room"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_school_subject_company" model="ir.rule">
+        <field name="name">School: school.subject, own companies</field>
+        <field name="model_id" ref="model_school_subject"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_school_grade_company" model="ir.rule">
+        <field name="name">School: school.grade, own companies</field>
+        <field name="model_id" ref="model_school_grade"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_school_period_company" model="ir.rule">
+        <field name="name">School: school.period, own companies</field>
+        <field name="model_id" ref="model_school_period"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_school_section_teacher" model="ir.rule">
+        <field name="name">School: school.section, teacher</field>
+        <field name="model_id" ref="model_school_section"/>
+        <field name="domain_force">[('teacher_user_ids', 'in', [user.id])]</field>
+        <field name="groups" eval="[(4, ref('scidecs_school.group_school_teacher'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_school_section_fees" model="ir.rule">
+        <field name="name">School: school.section, fees</field>
+        <field name="model_id" ref="model_school_section"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_school.group_school_fees'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_school_section_office" model="ir.rule">
+        <field name="name">School: school.section, office</field>
+        <field name="model_id" ref="model_school_section"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_school.group_school_office'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_school_section_company" model="ir.rule">
+        <field name="name">School: school.section, own companies</field>
+        <field name="model_id" ref="model_school_section"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_school_allocation_teacher" model="ir.rule">
+        <field name="name">School: school.allocation, teacher</field>
+        <field name="model_id" ref="model_school_allocation"/>
+        <field name="domain_force">[('section_id.teacher_user_ids', 'in', [user.id])]</field>
+        <field name="groups" eval="[(4, ref('scidecs_school.group_school_teacher'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_school_allocation_office" model="ir.rule">
+        <field name="name">School: school.allocation, office</field>
+        <field name="model_id" ref="model_school_allocation"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_school.group_school_office'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_school_allocation_company" model="ir.rule">
+        <field name="name">School: school.allocation, own companies</field>
+        <field name="model_id" ref="model_school_allocation"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_school_grade_scale_company" model="ir.rule">
+        <field name="name">School: school.grade.scale, own companies</field>
+        <field name="model_id" ref="model_school_grade_scale"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_school_grade_scale_line_company" model="ir.rule">
+        <field name="name">School: school.grade.scale.line, own companies</field>
+        <field name="model_id" ref="model_school_grade_scale_line"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_school_student_teacher" model="ir.rule">
+        <field name="name">School: school.student, teacher</field>
+        <field name="model_id" ref="model_school_student"/>
+        <field name="domain_force">[('section_id.teacher_user_ids', 'in', [user.id])]</field>
+        <field name="groups" eval="[(4, ref('scidecs_school.group_school_teacher'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_school_student_fees" model="ir.rule">
+        <field name="name">School: school.student, fees</field>
+        <field name="model_id" ref="model_school_student"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_school.group_school_fees'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_school_student_office" model="ir.rule">
+        <field name="name">School: school.student, office</field>
+        <field name="model_id" ref="model_school_student"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_school.group_school_office'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_school_student_manager" model="ir.rule">
+        <field name="name">School: school.student, manager</field>
+        <field name="model_id" ref="model_school_student"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_school.group_school_manager'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_school_student_portal" model="ir.rule">
+        <field name="name">School: school.student, portal</field>
+        <field name="model_id" ref="model_school_student"/>
+        <field name="domain_force">[('portal_partner_ids', 'in', [user.partner_id.id])]</field>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_school_student_company" model="ir.rule">
+        <field name="name">School: school.student, own companies</field>
+        <field name="model_id" ref="model_school_student"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_school_student_guardian_teacher" model="ir.rule">
+        <field name="name">School: school.student.guardian, teacher</field>
+        <field name="model_id" ref="model_school_student_guardian"/>
+        <field name="domain_force">[('student_id.section_id.teacher_user_ids', 'in', [user.id])]</field>
+        <field name="groups" eval="[(4, ref('scidecs_school.group_school_teacher'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_school_student_guardian_fees" model="ir.rule">
+        <field name="name">School: school.student.guardian, fees</field>
+        <field name="model_id" ref="model_school_student_guardian"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_school.group_school_fees'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_school_student_guardian_office" model="ir.rule">
+        <field name="name">School: school.student.guardian, office</field>
+        <field name="model_id" ref="model_school_student_guardian"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_school.group_school_office'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_school_student_guardian_company" model="ir.rule">
+        <field name="name">School: school.student.guardian, own companies</field>
+        <field name="model_id" ref="model_school_student_guardian"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_school_guardian_teacher" model="ir.rule">
+        <field name="name">School: school.guardian, teacher</field>
+        <field name="model_id" ref="model_school_guardian"/>
+        <field name="domain_force">[('link_ids.student_id.section_id.teacher_user_ids', 'in', [user.id])]</field>
+        <field name="groups" eval="[(4, ref('scidecs_school.group_school_teacher'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_school_guardian_fees" model="ir.rule">
+        <field name="name">School: school.guardian, fees</field>
+        <field name="model_id" ref="model_school_guardian"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_school.group_school_fees'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_school_guardian_office" model="ir.rule">
+        <field name="name">School: school.guardian, office</field>
+        <field name="model_id" ref="model_school_guardian"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_school.group_school_office'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_school_guardian_manager" model="ir.rule">
+        <field name="name">School: school.guardian, manager</field>
+        <field name="model_id" ref="model_school_guardian"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_school.group_school_manager'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_school_guardian_company" model="ir.rule">
+        <field name="name">School: school.guardian, own companies</field>
+        <field name="model_id" ref="model_school_guardian"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_school_enrolment_teacher" model="ir.rule">
+        <field name="name">School: school.enrolment, teacher</field>
+        <field name="model_id" ref="model_school_enrolment"/>
+        <field name="domain_force">[('student_id.section_id.teacher_user_ids', 'in', [user.id])]</field>
+        <field name="groups" eval="[(4, ref('scidecs_school.group_school_teacher'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_school_enrolment_fees" model="ir.rule">
+        <field name="name">School: school.enrolment, fees</field>
+        <field name="model_id" ref="model_school_enrolment"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_school.group_school_fees'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_school_enrolment_office" model="ir.rule">
+        <field name="name">School: school.enrolment, office</field>
+        <field name="model_id" ref="model_school_enrolment"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_school.group_school_office'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_school_enrolment_manager" model="ir.rule">
+        <field name="name">School: school.enrolment, manager</field>
+        <field name="model_id" ref="model_school_enrolment"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_school.group_school_manager'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_school_enrolment_company" model="ir.rule">
+        <field name="name">School: school.enrolment, own companies</field>
+        <field name="model_id" ref="model_school_enrolment"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_school_document_company" model="ir.rule">
+        <field name="name">School: school.document, own companies</field>
+        <field name="model_id" ref="model_school_document"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_school_admission_company" model="ir.rule">
+        <field name="name">School: school.admission, own companies</field>
+        <field name="model_id" ref="model_school_admission"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_school_attendance_teacher" model="ir.rule">
+        <field name="name">School: school.attendance, teacher</field>
+        <field name="model_id" ref="model_school_attendance"/>
+        <field name="domain_force">[('section_id.teacher_user_ids', 'in', [user.id])]</field>
+        <field name="groups" eval="[(4, ref('scidecs_school.group_school_teacher'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_school_attendance_office" model="ir.rule">
+        <field name="name">School: school.attendance, office</field>
+        <field name="model_id" ref="model_school_attendance"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_school.group_school_office'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_school_attendance_company" model="ir.rule">
+        <field name="name">School: school.attendance, own companies</field>
+        <field name="model_id" ref="model_school_attendance"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_school_attendance_line_teacher" model="ir.rule">
+        <field name="name">School: school.attendance.line, teacher</field>
+        <field name="model_id" ref="model_school_attendance_line"/>
+        <field name="domain_force">[('register_id.section_id.teacher_user_ids', 'in', [user.id])]</field>
+        <field name="groups" eval="[(4, ref('scidecs_school.group_school_teacher'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_school_attendance_line_office" model="ir.rule">
+        <field name="name">School: school.attendance.line, office</field>
+        <field name="model_id" ref="model_school_attendance_line"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_school.group_school_office'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_school_attendance_line_portal" model="ir.rule">
+        <field name="name">School: school.attendance.line, portal</field>
+        <field name="model_id" ref="model_school_attendance_line"/>
+        <field name="domain_force">[('state', '=', 'done'), ('student_id.portal_partner_ids', 'in', [user.partner_id.id])]</field>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_school_attendance_line_company" model="ir.rule">
+        <field name="name">School: school.attendance.line, own companies</field>
+        <field name="model_id" ref="model_school_attendance_line"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_school_event_teacher" model="ir.rule">
+        <field name="name">School: school.event, teacher</field>
+        <field name="model_id" ref="model_school_event"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_school.group_school_teacher'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_school_event_fees" model="ir.rule">
+        <field name="name">School: school.event, fees</field>
+        <field name="model_id" ref="model_school_event"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_school.group_school_fees'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_school_event_office" model="ir.rule">
+        <field name="name">School: school.event, office</field>
+        <field name="model_id" ref="model_school_event"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_school.group_school_office'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_school_event_portal" model="ir.rule">
+        <field name="name">School: school.event, portal</field>
+        <field name="model_id" ref="model_school_event"/>
+        <field name="domain_force">[('audience', '=', 'all'), '|', ('grade_ids', '=', False), ('grade_ids.section_ids.student_ids.portal_partner_ids', 'in', [user.partner_id.id])]</field>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_school_event_company" model="ir.rule">
+        <field name="name">School: school.event, own companies</field>
+        <field name="model_id" ref="model_school_event"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_school_slot_teacher" model="ir.rule">
+        <field name="name">School: school.slot, teacher</field>
+        <field name="model_id" ref="model_school_slot"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_school.group_school_teacher'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_school_slot_office" model="ir.rule">
+        <field name="name">School: school.slot, office</field>
+        <field name="model_id" ref="model_school_slot"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_school.group_school_office'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_school_slot_portal" model="ir.rule">
+        <field name="name">School: school.slot, portal</field>
+        <field name="model_id" ref="model_school_slot"/>
+        <field name="domain_force">[('section_id.timetable_published', '=', True), ('section_id.student_ids.portal_partner_ids', 'in', [user.partner_id.id])]</field>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_school_slot_company" model="ir.rule">
+        <field name="name">School: school.slot, own companies</field>
+        <field name="model_id" ref="model_school_slot"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_school_exam_teacher" model="ir.rule">
+        <field name="name">School: school.exam, teacher</field>
+        <field name="model_id" ref="model_school_exam"/>
+        <field name="domain_force">[('section_ids.teacher_user_ids', 'in', [user.id])]</field>
+        <field name="groups" eval="[(4, ref('scidecs_school.group_school_teacher'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_school_exam_office" model="ir.rule">
+        <field name="name">School: school.exam, office</field>
+        <field name="model_id" ref="model_school_exam"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_school.group_school_office'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_school_exam_company" model="ir.rule">
+        <field name="name">School: school.exam, own companies</field>
+        <field name="model_id" ref="model_school_exam"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_school_exam_paper_teacher" model="ir.rule">
+        <field name="name">School: school.exam.paper, teacher</field>
+        <field name="model_id" ref="model_school_exam_paper"/>
+        <field name="domain_force">[('exam_id.section_ids.teacher_user_ids', 'in', [user.id])]</field>
+        <field name="groups" eval="[(4, ref('scidecs_school.group_school_teacher'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_school_exam_paper_office" model="ir.rule">
+        <field name="name">School: school.exam.paper, office</field>
+        <field name="model_id" ref="model_school_exam_paper"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_school.group_school_office'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_school_exam_paper_company" model="ir.rule">
+        <field name="name">School: school.exam.paper, own companies</field>
+        <field name="model_id" ref="model_school_exam_paper"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_school_mark_teacher" model="ir.rule">
+        <field name="name">School: school.mark, teacher</field>
+        <field name="model_id" ref="model_school_mark"/>
+        <field name="domain_force">['|', ('teacher_user_id', '=', user.id), ('section_id.class_teacher_id.user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_school.group_school_teacher'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_school_mark_teacher_1" model="ir.rule">
+        <field name="name">School: school.mark, teacher</field>
+        <field name="model_id" ref="model_school_mark"/>
+        <field name="domain_force">[('teacher_user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_school.group_school_teacher'))]"/>
+        <field name="perm_read" eval="False"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_school_mark_office" model="ir.rule">
+        <field name="name">School: school.mark, office</field>
+        <field name="model_id" ref="model_school_mark"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_school.group_school_office'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_school_mark_portal" model="ir.rule">
+        <field name="name">School: school.mark, portal</field>
+        <field name="model_id" ref="model_school_mark"/>
+        <field name="domain_force">[('exam_id.state', '=', 'published'), ('student_id.portal_partner_ids', 'in', [user.partner_id.id])]</field>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_school_mark_company" model="ir.rule">
+        <field name="name">School: school.mark, own companies</field>
+        <field name="model_id" ref="model_school_mark"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_school_report_card_teacher" model="ir.rule">
+        <field name="name">School: school.report.card, teacher</field>
+        <field name="model_id" ref="model_school_report_card"/>
+        <field name="domain_force">[('section_id.class_teacher_id.user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_school.group_school_teacher'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_school_report_card_office" model="ir.rule">
+        <field name="name">School: school.report.card, office</field>
+        <field name="model_id" ref="model_school_report_card"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_school.group_school_office'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_school_report_card_portal" model="ir.rule">
+        <field name="name">School: school.report.card, portal</field>
+        <field name="model_id" ref="model_school_report_card"/>
+        <field name="domain_force">[('exam_id.state', '=', 'published'), ('student_id.portal_partner_ids', 'in', [user.partner_id.id])]</field>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_school_report_card_company" model="ir.rule">
+        <field name="name">School: school.report.card, own companies</field>
+        <field name="model_id" ref="model_school_report_card"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_school_fee_head_company" model="ir.rule">
+        <field name="name">School: school.fee.head, own companies</field>
+        <field name="model_id" ref="model_school_fee_head"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_school_fee_plan_company" model="ir.rule">
+        <field name="name">School: school.fee.plan, own companies</field>
+        <field name="model_id" ref="model_school_fee_plan"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_school_fee_plan_line_company" model="ir.rule">
+        <field name="name">School: school.fee.plan.line, own companies</field>
+        <field name="model_id" ref="model_school_fee_plan_line"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_school_fee_instalment_company" model="ir.rule">
+        <field name="name">School: school.fee.instalment, own companies</field>
+        <field name="model_id" ref="model_school_fee_instalment"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_school_concession_company" model="ir.rule">
+        <field name="name">School: school.concession, own companies</field>
+        <field name="model_id" ref="model_school_concession"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_school_fee_fees" model="ir.rule">
+        <field name="name">School: school.fee, fees</field>
+        <field name="model_id" ref="model_school_fee"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_school.group_school_fees'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_school_fee_portal" model="ir.rule">
+        <field name="name">School: school.fee, portal</field>
+        <field name="model_id" ref="model_school_fee"/>
+        <field name="domain_force">[('payer_id', '=', user.partner_id.id), ('student_id.portal_partner_ids', 'in', [user.partner_id.id])]</field>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_school_fee_company" model="ir.rule">
+        <field name="name">School: school.fee, own companies</field>
+        <field name="model_id" ref="model_school_fee"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_school_book_company" model="ir.rule">
+        <field name="name">School: school.book, own companies</field>
+        <field name="model_id" ref="model_school_book"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_school_book_copy_company" model="ir.rule">
+        <field name="name">School: school.book.copy, own companies</field>
+        <field name="model_id" ref="model_school_book_copy"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_school_book_loan_office" model="ir.rule">
+        <field name="name">School: school.book.loan, office</field>
+        <field name="model_id" ref="model_school_book_loan"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_school.group_school_office'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_school_book_loan_portal" model="ir.rule">
+        <field name="name">School: school.book.loan, portal</field>
+        <field name="model_id" ref="model_school_book_loan"/>
+        <field name="domain_force">[('student_id.portal_partner_ids', 'in', [user.partner_id.id])]</field>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_school_book_loan_company" model="ir.rule">
+        <field name="name">School: school.book.loan, own companies</field>
+        <field name="model_id" ref="model_school_book_loan"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_school_vehicle_company" model="ir.rule">
+        <field name="name">School: school.vehicle, own companies</field>
+        <field name="model_id" ref="model_school_vehicle"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_school_route_company" model="ir.rule">
+        <field name="name">School: school.route, own companies</field>
+        <field name="model_id" ref="model_school_route"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_school_route_stop_company" model="ir.rule">
+        <field name="name">School: school.route.stop, own companies</field>
+        <field name="model_id" ref="model_school_route_stop"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_school_hostel_company" model="ir.rule">
+        <field name="name">School: school.hostel, own companies</field>
+        <field name="model_id" ref="model_school_hostel"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_school_hostel_room_company" model="ir.rule">
+        <field name="name">School: school.hostel.room, own companies</field>
+        <field name="model_id" ref="model_school_hostel_room"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_school_bed_company" model="ir.rule">
+        <field name="name">School: school.bed, own companies</field>
+        <field name="model_id" ref="model_school_bed"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_school_bus_pass_office" model="ir.rule">
+        <field name="name">School: school.bus.pass, office</field>
+        <field name="model_id" ref="model_school_bus_pass"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('scidecs_school.group_school_office'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_school_bus_pass_portal" model="ir.rule">
+        <field name="name">School: school.bus.pass, portal</field>
+        <field name="model_id" ref="model_school_bus_pass"/>
+        <field name="domain_force">[('student_id.portal_partner_ids', 'in', [user.partner_id.id])]</field>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_school_bus_pass_company" model="ir.rule">
+        <field name="name">School: school.bus.pass, own companies</field>
+        <field name="model_id" ref="model_school_bus_pass"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_school_certificate_company" model="ir.rule">
+        <field name="name">School: school.certificate, own companies</field>
+        <field name="model_id" ref="model_school_certificate"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
 </odoo>

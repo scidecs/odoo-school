@@ -1,5 +1,56 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <menuitem id="menu_scidecs_school_root" name="School" sequence="90"
-              web_icon="scidecs_school,static/description/icon.png"/>
+    <menuitem id="menu_scidecs_school_root" name="School" sequence="90" web_icon="scidecs_school,static/description/icon.png"
+              groups="group_school_teacher,group_school_fees,base.group_system"/>
+    <menuitem id="menu_school_overview" name="Overview" parent="menu_scidecs_school_root" sequence="1" action="action_school_overview"
+              groups="group_school_teacher,group_school_fees"/>
+
+    <menuitem id="menu_school_people" name="Students" parent="menu_scidecs_school_root" sequence="10" groups="group_school_teacher,group_school_fees"/>
+    <menuitem id="menu_school_student" parent="menu_school_people" sequence="1" action="action_school_student"/>
+    <menuitem id="menu_school_guardian" parent="menu_school_people" sequence="2" action="action_school_guardian"/>
+    <menuitem id="menu_school_admission" parent="menu_school_people" sequence="3" action="action_school_admission" groups="group_school_office"/>
+    <menuitem id="menu_school_section" parent="menu_school_people" sequence="4" action="action_school_section"/>
+    <menuitem id="menu_school_promotion" parent="menu_school_people" sequence="5" action="action_school_promotion" groups="group_school_office"/>
+    <menuitem id="menu_school_certificate" parent="menu_school_people" sequence="6" action="action_school_certificate" groups="group_school_office"/>
+
+    <menuitem id="menu_school_classroom" name="Classroom" parent="menu_scidecs_school_root" sequence="20" groups="group_school_teacher"/>
+    <menuitem id="menu_school_attendance" parent="menu_school_classroom" sequence="1" action="action_school_attendance"/>
+    <menuitem id="menu_school_attendance_line" parent="menu_school_classroom" sequence="2" action="action_school_attendance_line"/>
+    <menuitem id="menu_school_slot" parent="menu_school_classroom" sequence="3" action="action_school_slot"/>
+    <menuitem id="menu_school_event" parent="menu_school_classroom" sequence="4" action="action_school_event"/>
+
+    <menuitem id="menu_school_exams" name="Exams" parent="menu_scidecs_school_root" sequence="30" groups="group_school_teacher"/>
+    <menuitem id="menu_school_exam" parent="menu_school_exams" sequence="1" action="action_school_exam"/>
+    <menuitem id="menu_school_mark" parent="menu_school_exams" sequence="2" action="action_school_mark"/>
+    <menuitem id="menu_school_report_card" parent="menu_school_exams" sequence="3" action="action_school_report_card"/>
+
+    <menuitem id="menu_school_fees" name="Fees" parent="menu_scidecs_school_root" sequence="40" groups="group_school_fees"/>
+    <menuitem id="menu_school_fee" parent="menu_school_fees" sequence="1" action="action_school_fee"/>
+    <menuitem id="menu_school_invoice" parent="menu_school_fees" sequence="2" action="action_school_invoice"/>
+    <menuitem id="menu_school_concession" parent="menu_school_fees" sequence="3" action="action_school_concession"/>
+    <menuitem id="menu_school_fee_plan" parent="menu_school_fees" sequence="4" action="action_school_fee_plan"/>
+    <menuitem id="menu_school_fee_head" parent="menu_school_fees" sequence="5" action="action_school_fee_head"/>
+
+    <!-- The area groups only hide menus; the office role decides who may open the records. -->
+    <menuitem id="menu_school_campus" name="Campus" parent="menu_scidecs_school_root" sequence="50" groups="group_school_office"/>
+    <menuitem id="menu_school_library" name="Library" parent="menu_school_campus" sequence="1" groups="group_school_library"/>
+    <menuitem id="menu_school_book_loan" parent="menu_school_library" sequence="1" action="action_school_book_loan"/>
+    <menuitem id="menu_school_book" parent="menu_school_library" sequence="2" action="action_school_book"/>
+    <menuitem id="menu_school_transport" name="Transport" parent="menu_school_campus" sequence="2" groups="group_school_transport"/>
+    <menuitem id="menu_school_bus_pass" parent="menu_school_transport" sequence="1" action="action_school_bus_pass"/>
+    <menuitem id="menu_school_route" parent="menu_school_transport" sequence="2" action="action_school_route"/>
+    <menuitem id="menu_school_vehicle" parent="menu_school_transport" sequence="3" action="action_school_vehicle"/>
+    <menuitem id="menu_school_hostel_root" name="Hostel" parent="menu_school_campus" sequence="3" groups="group_school_hostel"/>
+    <menuitem id="menu_school_bed" parent="menu_school_hostel_root" sequence="1" action="action_school_bed"/>
+    <menuitem id="menu_school_hostel" parent="menu_school_hostel_root" sequence="2" action="action_school_hostel"/>
+
+    <menuitem id="menu_school_config" name="Configuration" parent="menu_scidecs_school_root" sequence="90" groups="group_school_office"/>
+    <menuitem id="menu_school_setup" parent="menu_school_config" sequence="1" action="action_school_setup" groups="group_school_manager"/>
+    <menuitem id="menu_school_year" parent="menu_school_config" sequence="2" action="action_school_year"/>
+    <menuitem id="menu_school_grade" parent="menu_school_config" sequence="3" action="action_school_grade"/>
+    <menuitem id="menu_school_subject" parent="menu_school_config" sequence="4" action="action_school_subject"/>
+    <menuitem id="menu_school_period" parent="menu_school_config" sequence="5" action="action_school_period"/>
+    <menuitem id="menu_school_room" parent="menu_school_config" sequence="6" action="action_school_room"/>
+    <menuitem id="menu_school_grade_scale" parent="menu_school_config" sequence="7" action="action_school_grade_scale"/>
+    <menuitem id="menu_school_settings" parent="menu_school_config" sequence="8" action="action_school_settings" groups="base.group_system"/>
 </odoo>

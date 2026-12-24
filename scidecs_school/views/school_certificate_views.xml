@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_school_certificate_list" model="ir.ui.view">
+        <field name="name">school.certificate.list</field>
+        <field name="model">school.certificate</field>
+        <field name="arch" type="xml">
+            <list><field name="name"/><field name="student_id"/><field name="section_id"/><field name="request_date"/><field name="issue_date"/>
+                <field name="state" widget="badge" decoration-success="state == 'issued'"/></list>
+        </field>
+    </record>
+    <record id="view_school_certificate_form" model="ir.ui.view">
+        <field name="name">school.certificate.form</field>
+        <field name="model">school.certificate</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_approve" type="object" string="Approve" class="btn-primary" invisible="state != 'draft'" groups="scidecs_school.group_school_manager"/>
+                    <button name="action_issue" type="object" string="Issue" class="btn-primary" invisible="state != 'approved'" groups="scidecs_school.group_school_manager"
+                            confirm="This ends the student's enrolment, bus pass and hostel place. Continue?"/>
+                    <button name="%(report_transfer_certificate)d" type="action" string="Print" invisible="state != 'issued'"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state == 'cancelled' or not id"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,approved,issued"/>
+                </header>
+                <sheet>
+                    <field name="has_dues" invisible="1"/><field name="currency_id" invisible="1"/><field name="company_id" invisible="1"/>
+                    <div class="alert alert-warning" role="alert" invisible="not has_dues or state in ('issued', 'cancelled')">
+                        Open dues: fees <field name="fees_due" class="oe_inline"/>, library books <field name="books_due" class="oe_inline"/>.
+                        The certificate cannot be approved until they are settled.
+                    </div>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="student_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+                            <field name="section_id" readonly="1" force_save="1"/>
+                            <field name="reason" readonly="state == 'issued'"/>
+                            <field name="conduct" readonly="state == 'issued'"/>
+                            <field name="qualified" readonly="state == 'issued'"/>
+                        </group>
+                        <group>
+                            <field name="request_date" readonly="state == 'issued'"/><field name="leaving_date" readonly="state == 'issued'"/><field name="issue_date"/>
+                            <field name="accept_dues" groups="scidecs_school.group_school_manager" readonly="state == 'issued'"/>
+                        </group>
+                    </group>
+                    <group><field name="remark" readonly="state == 'issued'"/></group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="action_school_certificate" model="ir.actions.act_window">
+        <field name="name">Transfer Certificates</field>
+        <field name="res_model">school.certificate</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No transfer certificates</p>
+            <p>Unpaid fees and library books are checked for you before a certificate can be approved.</p></field>
+    </record>
+    <record id="action_school_certificate_new" model="ir.actions.act_window">
+        <field name="name">Transfer Certificate</field>
+        <field name="res_model">school.certificate</field>
+        <field name="view_mode">form</field>
+    </record>
+</odoo>

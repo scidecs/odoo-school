@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="portal_home_school" name="My children" inherit_id="portal.portal_my_home">
+        <xpath expr="//div[@id='oe_structure_portal_my_home_2']" position="before">
+            <div t-if="school_children" class="container mb-4">
+                <h4>My children</h4>
+                <div class="row g-3">
+                    <div t-foreach="school_children" t-as="child" class="col-md-6 col-lg-4">
+                        <a t-attf-href="/my/school/#{child.id}" class="d-block border rounded p-3 text-decoration-none">
+                            <b t-out="child.name"/><br/><span class="text-muted" t-out="child.section_name or ''"/></a>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+    </template>
+    <template id="portal_breadcrumb_school" name="School breadcrumb" inherit_id="portal.portal_breadcrumbs" priority="40">
+        <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+            <li t-if="page_name == 'school'" class="breadcrumb-item active">My children</li>
+            <li t-if="page_name == 'school_child'" class="breadcrumb-item active" t-out="student.name"/>
+        </xpath>
+    </template>
+
+    <template id="portal_children" name="My children">
+        <t t-call="portal.portal_layout">
+            <h3>My children</h3>
+            <p t-if="not children" class="alert alert-info">No child is linked to your login. Please contact the school office.</p>
+            <div class="list-group">
+                <a t-foreach="children" t-as="child" t-attf-href="/my/school/#{child.id}" class="list-group-item list-group-item-action">
+                    <b t-out="child.name"/> <span class="text-muted" t-out="child.section_name or ''"/></a>
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_child" name="Child">
+        <t t-call="portal.portal_layout">
+            <div class="d-flex align-items-center mb-4">
+                <img t-if="student.image_128" t-att-src="image_data_uri(student.image_128)" class="rounded me-3" style="width:72px;height:72px;object-fit:cover;" alt="Photo"/>
+                <div><h3 class="mb-0" t-out="student.name"/>
+                    <span class="text-muted"><t t-out="student.section_name or ''"/> · Admission no. <t t-out="student.admission_no"/></span>
+                    <div t-if="student.class_teacher_name" class="text-muted">Class teacher: <t t-out="student.class_teacher_name"/></div></div>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-6"><div class="border rounded p-3 h-100">
+                    <h5>Attendance this year</h5>
+                    <p t-if="attendance['days']"><span class="fs-2 fw-bold"><t t-out="'%.1f' % attendance['rate']"/> %</span> of <t t-out="attendance['days']"/> school days</p>
+                    <p t-else="" class="text-muted">No attendance recorded yet.</p>
+                    <ul class="list-unstyled mb-0"><li t-foreach="absences" t-as="line"><span t-field="line.date"/>: <span t-field="line.status"/><t t-if="line.remark">, <span t-field="line.remark"/></t></li></ul>
+                </div></div>
+                <div class="col-lg-6"><div class="border rounded p-3 h-100">
+                    <h5>Report cards</h5>
+                    <p t-if="not cards" class="text-muted">None published yet.</p>
+                    <div t-foreach="cards" t-as="card" class="d-flex justify-content-between align-items-center border-bottom py-2">
+                        <span><b t-out="card.exam_name"/><br/><t t-out="'%.2f' % card.percentage"/> % <t t-if="card.grade">, grade <t t-out="card.grade"/></t></span>
+                        <a class="btn btn-secondary btn-sm" t-attf-href="/my/school/report-card/#{card.id}">Download</a>
+                    </div>
+                </div></div>
+                <div class="col-lg-6"><div class="border rounded p-3 h-100">
+                    <h5>Fees billed to you</h5>
+                    <p t-if="not invoices" class="text-muted">No invoices.</p>
+                    <a t-foreach="invoices" t-as="move" t-attf-href="/my/invoices/#{move.id}" class="d-flex justify-content-between border-bottom py-2 text-decoration-none">
+                        <span><b t-out="move.name"/><br/><small>Pay by <span t-field="move.invoice_date_due"/></small></span>
+                        <span class="text-end"><span t-field="move.amount_total"/><br/>
+                            <small t-if="move.amount_residual">Due <span t-field="move.amount_residual"/></small><small t-else="" class="text-success">Settled</small></span></a>
+                </div></div>
+                <div class="col-lg-6"><div class="border rounded p-3 h-100">
+                    <h5>School calendar</h5>
+                    <p t-if="not events" class="text-muted">Nothing coming up.</p>
+                    <div t-foreach="events" t-as="event" class="border-bottom py-2"><span t-field="event.date_start"/><t t-if="event.date_end != event.date_start"> to <span t-field="event.date_end"/></t>:
+                        <b t-out="event.name"/> <small class="text-muted" t-field="event.kind"/><div t-if="event.description" t-field="event.description"/></div>
+                </div></div>
+                <div class="col-lg-6" t-if="bus"><div class="border rounded p-3 h-100">
+                    <h5>School bus</h5>
+                    <p class="mb-0">Route <b t-out="bus.route_name"/>, stop <b t-out="bus.stop_name"/><br/>
+                        <t t-if="bus.direction != 'drop' and bus.time_pickup">Pick-up <span t-field="bus.time_pickup" t-options="{'widget': 'float_time'}"/><br/></t>
+                        <t t-if="bus.direction != 'pickup' and bus.time_drop">Drop <span t-field="bus.time_drop" t-options="{'widget': 'float_time'}"/><br/></t>
+                        <t t-if="bus.vehicle_name">Vehicle <t t-out="bus.vehicle_name"/><br/></t><t t-if="bus.driver_phone">Driver <t t-out="bus.driver_phone"/></t></p>
+                </div></div>
+                <div class="col-lg-6" t-if="loans"><div class="border rounded p-3 h-100">
+                    <h5>Library books at home</h5>
+                    <ul class="mb-0"><li t-foreach="loans" t-as="loan"><t t-out="loan.book_name"/>, return by <span t-field="loan.date_due"/></li></ul>
+                </div></div>
+                <div class="col-12" t-if="timetable"><div class="border rounded p-3"><h5>Timetable</h5>
+                    <div class="table-responsive"><t t-set="grid" t-value="timetable"/><t t-call="scidecs_school.timetable_table"/></div></div></div>
+            </div>
+        </t>
+    </template>
+</odoo>

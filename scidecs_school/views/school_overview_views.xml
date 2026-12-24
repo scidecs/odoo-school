@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_school_overview_form" model="ir.ui.view">
+        <field name="name">school.overview.form</field>
+        <field name="model">school.overview</field>
+        <field name="arch" type="xml">
+            <form string="Overview" create="0" edit="0" delete="0">
+                <field name="is_office" invisible="1"/>
+                <field name="is_fees" invisible="1"/>
+                <field name="has_students" invisible="1"/>
+                <field name="currency_id" invisible="1"/>
+                <sheet>
+                    <div class="mb-3">
+                        <h1><field name="company_id" options="{'no_open': True}" readonly="1"/></h1>
+                        <span class="text-muted">School year </span><field name="year_id" options="{'no_open': True}" class="oe_inline"/>
+                    </div>
+                    <div class="alert alert-info" role="status" invisible="not holiday">
+                        Today is a holiday: <field name="holiday" class="oe_inline"/>
+                    </div>
+                    <div class="alert alert-info" role="status" invisible="has_students or not is_office">
+                        <b>Next: add students.</b> Enrol them from an admission, type them in, or import a list from a
+                        spreadsheet (Students, then the gear menu, then Import records).
+                        <div class="mt-2">
+                            <button name="%(action_school_admission)d" type="action" string="New admission" class="btn-primary me-2"/>
+                            <button name="%(action_school_student)d" type="action" string="Students" class="btn-secondary"/>
+                        </div>
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-6 col-lg-3">
+                            <button name="action_open" type="object" context="{'figure': 'students'}" class="btn btn-light border w-100 text-start p-3">
+                                <div class="fs-1 fw-bold"><field name="students"/></div>Students enrolled</button>
+                        </div>
+                        <div class="col-6 col-lg-3" invisible="not is_office">
+                            <button name="action_open" type="object" context="{'figure': 'admissions'}" class="btn btn-light border w-100 text-start p-3">
+                                <div class="fs-1 fw-bold"><field name="admissions"/></div>Open admissions</button>
+                        </div>
+                        <div class="col-6 col-lg-3">
+                            <button name="action_open" type="object" context="{'figure': 'registers_missing'}" class="btn btn-light border w-100 text-start p-3">
+                                <div class="fs-1 fw-bold"><field name="registers_missing"/></div>Sections without attendance today</button>
+                        </div>
+                        <div class="col-6 col-lg-3">
+                            <button name="action_open" type="object" context="{'figure': 'absent_today'}" class="btn btn-light border w-100 text-start p-3">
+                                <div class="fs-1 fw-bold"><field name="absent_today"/></div>Absent today</button>
+                        </div>
+                        <div class="col-6 col-lg-3">
+                            <button name="action_open" type="object" context="{'figure': 'marks_missing'}" class="btn btn-light border w-100 text-start p-3">
+                                <div class="fs-1 fw-bold"><field name="marks_missing"/></div>Marks to enter</button>
+                        </div>
+                        <div class="col-6 col-lg-3" invisible="not is_office" groups="scidecs_school.group_school_library">
+                            <button name="action_open" type="object" context="{'figure': 'books_late'}" class="btn btn-light border w-100 text-start p-3">
+                                <div class="fs-1 fw-bold"><field name="books_late"/></div>Library books late</button>
+                        </div>
+                        <div class="col-6 col-lg-3" invisible="not is_fees">
+                            <button name="action_open" type="object" context="{'figure': 'fees_due'}" class="btn btn-light border w-100 text-start p-3">
+                                <div class="fs-2 fw-bold"><field name="fees_due"/></div>Fees unpaid</button>
+                        </div>
+                        <div class="col-6 col-lg-3" invisible="not is_fees">
+                            <button name="action_open" type="object" context="{'figure': 'fees_overdue'}" class="btn btn-light border w-100 text-start p-3">
+                                <div class="fs-2 fw-bold"><field name="fees_overdue"/></div>Of this overdue</button>
+                        </div>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_school_overview" model="ir.actions.server">
+        <field name="name">Overview</field>
+        <field name="model_id" ref="model_school_overview"/>
+        <field name="state">code</field>
+        <field name="code">action = model._open()</field>
+    </record>
+
+    <record id="view_school_setup_form" model="ir.ui.view">
+        <field name="name">school.setup.form</field>
+        <field name="model">school.setup</field>
+        <field name="arch" type="xml">
+            <form string="Set up your school">
+                <sheet>
+                    <h1>Set up your school</h1>
+                    <p class="text-muted">Creates the school year, classes, sections, subjects, periods, a grading scale and
+                        fee types for <field name="company_id" readonly="1" class="oe_inline" options="{'no_open': True}"/>.
+                        Everything can be changed later, and running this again only adds what is missing.</p>
+                    <group>
+                        <group string="School year">
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                            <field name="year_name"/>
+                        </group>
+                        <group string="Periods">
+                            <field name="period_start" widget="float_time"/>
+                            <field name="period_count"/>
+                            <field name="period_minutes"/>
+                            <field name="break_after"/>
+                            <field name="break_minutes"/>
+                        </group>
+                        <group string="Classes">
+                            <field name="classes"/>
+                            <field name="sections"/>
+                            <field name="seats"/>
+                        </group>
+                        <group string="Subjects">
+                            <field name="subjects"/>
+                        </group>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_create" type="object" string="Create my school" class="btn-primary"/>
+                    <button special="cancel" string="Cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_school_setup" model="ir.actions.act_window">
+        <field name="name">Set-up Assistant</field>
+        <field name="res_model">school.setup</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="view_res_config_settings_school" model="ir.ui.view">
+        <field name="name">res.config.settings.school</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="School" string="School" name="scidecs_school" groups="scidecs_school.group_school_manager">
+                    <block title="Areas in use" name="school_areas">
+                        <setting help="Books, copies, loans and fines"><field name="group_school_library"/></setting>
+                        <setting help="Vehicles, routes, stops and bus passes"><field name="group_school_transport"/></setting>
+                        <setting help="Hostels, rooms and residents"><field name="group_school_hostel"/></setting>
+                    </block>
+                    <block title="Library rules" name="school_library" invisible="not group_school_library">
+                        <setting string="Loans" company_dependent="1" help="How long and how many. 0 books means no limit.">
+                            <div class="content-group">
+                                <div class="row"><label for="school_loan_days" class="col-5"/><field name="school_loan_days"/></div>
+                                <div class="row"><label for="school_loan_limit" class="col-5"/><field name="school_loan_limit"/></div>
+                            </div>
+                        </setting>
+                        <setting string="Fine per day late" company_dependent="1" help="For students. 0 means no fines.">
+                            <field name="school_currency_id" invisible="1"/>
+                            <field name="school_fine_per_day"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+    <record id="action_school_settings" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="context">{'module': 'scidecs_school', 'bin_size': False}</field>
+    </record>
+</odoo>

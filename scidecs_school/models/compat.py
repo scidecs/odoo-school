@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Small shims so one code base installs on Odoo 18, 19 and 20."""
+"""Small shims so one code base installs on Odoo 17, 18, 19 and 20."""
 from odoo import models, release
 
 ODOO_MAJOR = int(str(release.version_info[0]).split("~")[-1].split(".")[0])
@@ -10,6 +10,9 @@ HAS_CONSTRAINT = hasattr(models, "Constraint")
 
 # ``type='json'`` is a deprecated alias of ``jsonrpc`` since Odoo 19.
 JSON_ROUTE = "jsonrpc" if ODOO_MAJOR >= 19 else "json"
+
+# List views are called "tree" up to Odoo 17.
+LIST_MODE = "list" if ODOO_MAJOR >= 18 else "tree"
 
 
 def sql_constraints(namespace, *specs):

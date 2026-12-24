@@ -23,6 +23,10 @@ class SchoolOverview(models.TransientModel):
     currency_id = fields.Many2one(related="company_id.currency_id")
     holiday = fields.Char(compute="_compute_figures")
 
+    def _compute_display_name(self):
+        for rec in self:
+            rec.display_name = _("Overview")
+
     def _domains(self):
         self.ensure_one()
         today = fields.Date.context_today(self)

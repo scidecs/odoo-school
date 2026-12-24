@@ -6,9 +6,9 @@ from datetime import timedelta
 from odoo import api, fields, models
 from odoo.fields import Command
 
-CHILDREN = ["Asha Venn", "Bodhi Larkin", "Cara Solano", "Dev Marlowe", "Elin Prasada", "Farid Okello", "Gita Hallow", "Hugo Fenwick",
-            "Isha Corwin", "Jonah Vale", "Kavi Thornby", "Lena Quist", "Milan Ferro", "Nila Ashcombe", "Omar Pell", "Pia Rostam",
-            "Rohan Wexley", "Sana Birch", "Tara Lindqvist", "Uma Castell", "Viren Holt", "Wren Adebo", "Yara Kestrel", "Zubin Marsh"]
+CHILDREN = ["Asha Venn", "Bodhi Venn", "Cara Solano", "Dev Marlowe", "Elin Prasada", "Farid Okello", "Gita Hallow", "Hugo Fenwick",
+            "Isha Corwin", "Jonah Corwin", "Kavi Thornby", "Lena Quist", "Milan Ferro", "Nila Ashcombe", "Omar Pell", "Pia Rostam",
+            "Rohan Wexley", "Sana Wexley", "Tara Lindqvist", "Uma Castell", "Viren Holt", "Wren Adebo", "Yara Kestrel", "Zubin Marsh"]
 TEACHERS = ["Meera Fielding", "Oscar Dunmore", "Rhea Callow", "Samir Tolland", "Ines Barrowe", "Leo Hartnell"]
 
 

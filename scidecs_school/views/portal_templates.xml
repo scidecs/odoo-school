@@ -3,7 +3,7 @@
     <template id="portal_home_school" name="My children" inherit_id="portal.portal_my_home">
         <xpath expr="//div[@id='oe_structure_portal_my_home_2']" position="before">
             <div t-if="school_children" class="container mb-4">
-                <h4>My children</h4>
+                <h4 class="mt-4">My children</h4>
                 <div class="row g-3">
                     <div t-foreach="school_children" t-as="child" class="col-md-6 col-lg-4">
                         <a t-attf-href="/my/school/#{child.id}" class="d-block border rounded p-3 text-decoration-none">

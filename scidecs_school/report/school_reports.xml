@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="paperformat_school_card" model="report.paperformat">
+        <field name="name">School ID card</field>
+        <field name="format">custom</field>
+        <field name="page_width">86</field>
+        <field name="page_height">54</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">2</field><field name="margin_bottom">2</field><field name="margin_left">3</field><field name="margin_right">3</field>
+        <field name="header_spacing">0</field>
+        <field name="dpi">110</field>
+    </record>
+
+    <record id="paperformat_school_timetable" model="report.paperformat">
+        <field name="name">School timetable</field>
+        <field name="format">A4</field>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">32</field><field name="margin_bottom">18</field><field name="margin_left">7</field><field name="margin_right">7</field>
+        <field name="header_spacing">28</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="report_card" model="ir.actions.report">
+        <field name="name">Report Card</field>
+        <field name="model">school.report.card</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">scidecs_school.document_report_card</field>
+        <field name="print_report_name">'Report card - %s' % object.display_name</field>
+        <field name="binding_model_id" ref="model_school_report_card"/>
+    </record>
+    <template id="document_report_card">
+        <t t-call="web.html_container"><t t-foreach="docs" t-as="card"><t t-call="web.external_layout">
+            <t t-set="o" t-value="card"/>
+            <t t-set="company" t-value="card.company_id"/>
+            <div class="page">
+                <h2 class="text-center">Report card</h2>
+                <h5 class="text-center"><span t-field="card.exam_name"/>, <span t-field="card.year_name"/></h5>
+                <table class="table table-borderless table-sm mt-3">
+                    <tr><td><b>Student</b> <span t-field="card.student_name"/></td><td><b>Class</b> <span t-field="card.section_name"/></td></tr>
+                    <tr><td><b>Admission no.</b> <span t-field="card.student_id.admission_no"/></td><td><b>Roll no.</b> <span t-field="card.student_id.roll_no"/></td></tr>
+                </table>
+                <table class="table table-sm table-bordered">
+                    <thead><tr><th>Subject</th><th class="text-end">Marks</th><th class="text-end">Maximum</th><th class="text-center">Grade</th><th>Remark</th></tr></thead>
+                    <tbody><tr t-foreach="card._marks()" t-as="mark">
+                        <td><span t-field="mark.subject_name"/></td>
+                        <td class="text-end"><t t-if="mark.status == 'present'"><span t-out="'%g' % mark.marks"/><t t-if="not mark.passed"> *</t></t><t t-else=""><span t-field="mark.status"/></t></td>
+                        <td class="text-end"><t t-if="mark.status != 'exempt'" t-out="'%g' % mark.max_marks"/></td>
+                        <td class="text-center"><span t-field="mark.grade"/></td><td><span t-field="mark.remark"/></td></tr></tbody>
+                    <tfoot><tr><th>Total</th><th class="text-end" t-out="'%g' % card.total"/><th class="text-end" t-out="'%g' % card.maximum"/><th class="text-center"><span t-field="card.grade"/></th><th><span t-out="'%.2f' % card.percentage"/> %</th></tr></tfoot>
+                </table>
+                <p><b>Result:</b> <span t-field="card.result"/>
+                    <t t-if="card.show_rank"> &#160; <b>Rank in section:</b> <span t-field="card.rank"/></t>
+                    <t t-if="card.attendance_days"> &#160; <b>Attendance:</b> <span t-out="'%.1f' % card.attendance_rate"/> % of <span t-field="card.attendance_days"/> days</t></p>
+                <p class="small text-muted">* below the pass mark. Absent counts as zero; exempt papers are left out of the total.</p>
+                <p t-if="card.teacher_remark"><b>Class teacher:</b> <span t-field="card.teacher_remark"/></p>
+                <p t-if="card.head_remark"><b>Head teacher:</b> <span t-field="card.head_remark"/></p>
+                <table class="table table-borderless mt-5"><tr class="text-center"><td>Class teacher</td><td>Head teacher</td><td>Parent or guardian</td></tr></table>
+            </div>
+        </t></t></t>
+    </template>
+
+    <record id="report_transfer_certificate" model="ir.actions.report">
+        <field name="name">Transfer Certificate</field>
+        <field name="model">school.certificate</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">scidecs_school.document_transfer_certificate</field>
+        <field name="print_report_name">'Transfer certificate - %s' % (object.name or '').replace('/', '-')</field>
+        <field name="binding_model_id" ref="model_school_certificate"/>
+    </record>
+    <template id="document_transfer_certificate">
+        <t t-call="web.html_container"><t t-foreach="docs" t-as="doc"><t t-call="web.external_layout">
+            <t t-set="o" t-value="doc"/>
+            <t t-set="company" t-value="doc.company_id"/>
+            <t t-set="student" t-value="doc.student_id"/>
+            <div class="page">
+                <h2 class="text-center">Transfer certificate</h2>
+                <p class="text-center" t-if="doc.state != 'issued'"><b>Draft, not valid</b></p>
+                <table class="table table-sm mt-4">
+                    <tr><td>Certificate no.</td><td><b t-field="doc.name"/></td></tr>
+                    <tr><td>Name of the student</td><td><b t-field="student.name"/></td></tr>
+                    <tr><td>Admission no.</td><td><span t-field="student.admission_no"/></td></tr>
+                    <tr t-foreach="student.sudo().guardian_link_ids" t-as="link"><td><span t-field="link.relation"/></td><td><span t-field="link.guardian_id.name"/></td></tr>
+                    <tr><td>Date of birth</td><td><span t-field="student.date_of_birth"/></td></tr>
+                    <tr><td>Date of admission</td><td><span t-field="student.admission_date"/></td></tr>
+                    <tr><td>Last class attended</td><td><span t-out="doc.section_id.display_name"/></td></tr>
+                    <tr><td>Qualified for the next class</td><td><span t-field="doc.qualified"/></td></tr>
+                    <tr><td>Last day at school</td><td><span t-field="doc.leaving_date"/></td></tr>
+                    <tr><td>Reason for leaving</td><td><span t-field="doc.reason"/></td></tr>
+                    <tr><td>Conduct</td><td><span t-field="doc.conduct"/></td></tr>
+                    <tr t-if="doc.remark"><td>Remarks</td><td><span t-field="doc.remark"/></td></tr>
+                    <tr><td>Date of issue</td><td><span t-field="doc.issue_date"/></td></tr>
+                </table>
+                <p>This is to certify that the details above agree with the records of the school.</p>
+                <table class="table table-borderless mt-5"><tr class="text-center"><td>Prepared by</td><td>School seal</td><td>Head teacher</td></tr></table>
+            </div>
+        </t></t></t>
+    </template>
+
+    <record id="report_fee_statement" model="ir.actions.report">
+        <field name="name">Fee Statement</field>
+        <field name="model">school.fee</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">scidecs_school.document_fee_statement</field>
+        <field name="binding_model_id" ref="model_school_fee"/>
+    </record>
+    <template id="document_fee_statement">
+        <t t-call="web.html_container"><t t-foreach="docs" t-as="fee"><t t-call="web.external_layout">
+            <t t-set="o" t-value="fee"/>
+            <t t-set="company" t-value="fee.company_id"/>
+            <div class="page">
+                <h2>Fee statement</h2>
+                <p><b t-field="fee.student_name"/>, <span t-field="fee.student_id.section_name"/><br/><span t-field="fee.plan_name"/><br/>Billed to <span t-field="fee.payer_id.name"/></p>
+                <table class="table table-sm">
+                    <thead><tr><th>Invoice</th><th>For</th><th>Date</th><th>Pay by</th><th class="text-end">Amount</th><th class="text-end">Due</th></tr></thead>
+                    <tbody><tr t-foreach="fee.invoice_ids.filtered(lambda m: m.state == 'posted').sorted('invoice_date_due')" t-as="move">
+                        <td><span t-field="move.name"/></td><td><span t-field="move.ref"/></td><td><span t-field="move.invoice_date"/></td><td><span t-field="move.invoice_date_due"/></td>
+                        <td class="text-end"><span t-field="move.amount_total"/></td><td class="text-end"><span t-field="move.amount_residual"/></td></tr></tbody>
+                </table>
+                <table class="table table-sm table-borderless w-50 ms-auto">
+                    <tr><td>Billed</td><td class="text-end"><span t-field="fee.amount_billed"/></td></tr>
+                    <tr><td>Paid or credited</td><td class="text-end"><span t-field="fee.amount_paid"/></td></tr>
+                    <tr><th>Due</th><th class="text-end"><span t-field="fee.amount_due"/></th></tr>
+                    <tr t-if="fee.amount_coming"><td>Later instalments, not billed yet</td><td class="text-end"><span t-field="fee.amount_coming"/></td></tr>
+                </table>
+            </div>
+        </t></t></t>
+    </template>
+
+    <record id="report_fee_receipt" model="ir.actions.report">
+        <field name="name">School Fee Receipt</field>
+        <field name="model">account.payment</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">scidecs_school.document_fee_receipt</field>
+        <field name="binding_model_id" ref="account.model_account_payment"/>
+    </record>
+    <template id="document_fee_receipt">
+        <t t-call="web.html_container"><t t-foreach="docs" t-as="payment"><t t-call="web.external_layout">
+            <t t-set="o" t-value="payment"/>
+            <t t-set="company" t-value="payment.company_id"/>
+            <t t-set="moves" t-value="payment._school_receipt_moves()"/>
+            <div class="page">
+                <h2>Fee receipt</h2>
+                <p>No. <b t-field="payment.name"/>, <span t-field="payment.date"/></p>
+                <p>Received from <b t-field="payment.partner_id.name"/> the sum of <b t-field="payment.amount"/>, paid by <span t-field="payment.journal_id.name"/>.</p>
+                <table class="table table-sm" t-if="moves">
+                    <thead><tr><th>Student</th><th>Invoice</th><th>For</th><th class="text-end">Invoice total</th><th class="text-end">Still due</th></tr></thead>
+                    <tbody><tr t-foreach="moves" t-as="move"><td><span t-out="move.school_student_id.name"/></td><td><span t-field="move.name"/></td><td><span t-field="move.ref"/></td>
+                        <td class="text-end"><span t-field="move.amount_total"/></td><td class="text-end"><span t-field="move.amount_residual"/></td></tr></tbody>
+                </table>
+                <p t-else="">This payment is not matched to a school invoice.</p>
+                <p class="mt-5">Signature</p>
+            </div>
+        </t></t></t>
+    </template>
+
+    <record id="report_timetable" model="ir.actions.report">
+        <field name="name">Timetable</field>
+        <field name="model">school.section</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">scidecs_school.document_timetable</field>
+        <field name="binding_model_id" ref="model_school_section"/>
+        <field name="paperformat_id" ref="paperformat_school_timetable"/>
+    </record>
+    <template id="timetable_table">
+        <table class="table table-sm table-bordered text-center">
+            <thead><tr><th>Period</th><th t-foreach="grid['days']" t-as="day" t-out="day"/></tr></thead>
+            <tbody><tr t-foreach="grid['rows']" t-as="row" t-att-class="'table-light' if row['is_break'] else ''">
+                <td class="text-start"><b t-out="row['label']"/><br/><small t-out="row['time']"/></td>
+                <td t-foreach="row['slots']" t-as="slot"><t t-if="slot"><b t-out="slot.subject_name"/><br/><small><t t-out="slot.teacher_name or ''"/><t t-if="slot.room_name"> (<t t-out="slot.room_name"/>)</t></small></t></td>
+            </tr></tbody>
+        </table>
+    </template>
+    <template id="document_timetable">
+        <t t-call="web.html_container"><t t-foreach="docs" t-as="section"><t t-call="web.external_layout">
+            <t t-set="o" t-value="section"/>
+            <t t-set="company" t-value="section.company_id"/>
+            <div class="page" style="font-size:85%;"><h3>Timetable: <span t-out="section.display_name"/></h3>
+                <p t-if="section.class_teacher_name">Class teacher: <span t-field="section.class_teacher_name"/></p>
+                <t t-set="grid" t-value="section._timetable_grid()"/>
+                <t t-call="scidecs_school.timetable_table"/></div>
+        </t></t></t>
+    </template>
+
+    <record id="report_id_card" model="ir.actions.report">
+        <field name="name">ID Card</field>
+        <field name="model">school.student</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">scidecs_school.document_id_card</field>
+        <field name="binding_model_id" ref="model_school_student"/>
+        <field name="paperformat_id" ref="paperformat_school_card"/>
+    </record>
+    <template id="document_id_card">
+        <t t-call="web.html_container"><t t-foreach="docs" t-as="student"><t t-call="web.basic_layout"><div class="page" style="font-size:19px;line-height:1.35;page-break-after:always;">
+            <div class="text-center" style="font-size:24px;border-bottom:2px solid #999;"><b t-out="student.company_id.name"/></div>
+            <table class="table table-borderless" style="margin-top:12px;"><tr>
+                <td style="width:34%;vertical-align:top;border:0;"><img t-if="student.image_128" t-att-src="image_data_uri(student.image_128)" style="width:140px;height:170px;object-fit:cover;" alt="Photo"/><div t-else="" style="width:140px;height:170px;border:2px solid #999;"/></td>
+                <td style="vertical-align:top;border:0;"><b style="font-size:26px;" t-out="student.name"/><br/><span t-out="student.section_name or ''"/><br/>Admission no. <b t-out="student.admission_no"/>
+                    <t t-if="student.date_of_birth"><br/>Born <span t-field="student.date_of_birth"/></t>
+                    <t t-set="guardian" t-value="student._main_guardian()"/><t t-if="guardian.phone"><br/>Emergency <b t-out="guardian.phone"/></t></td>
+            </tr></table>
+        </div></t></t></t>
+    </template>
+
+    <record id="report_bus_pass" model="ir.actions.report">
+        <field name="name">Bus Pass</field>
+        <field name="model">school.bus.pass</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">scidecs_school.document_bus_pass</field>
+        <field name="binding_model_id" ref="model_school_bus_pass"/>
+        <field name="paperformat_id" ref="paperformat_school_card"/>
+    </record>
+    <template id="document_bus_pass">
+        <t t-call="web.html_container"><t t-foreach="docs" t-as="doc"><t t-call="web.basic_layout"><div class="page" style="font-size:22px;line-height:1.5;page-break-after:always;">
+            <div class="text-center" style="font-size:24px;border-bottom:2px solid #999;"><b t-out="doc.company_id.name"/><br/>Bus pass</div>
+            <p style="margin-top:14px;"><b style="font-size:28px;" t-out="doc.student_id.name"/> (<t t-out="doc.student_id.admission_no"/>)<br/>
+                Route <b t-out="doc.route_name"/>, stop <b t-out="doc.stop_name"/><br/><span t-field="doc.direction"/><br/>From <span t-field="doc.date_start"/></p>
+        </div></t></t></t>
+    </template>
+</odoo>

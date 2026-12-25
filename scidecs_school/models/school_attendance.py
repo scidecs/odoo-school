@@ -21,7 +21,7 @@ class SchoolAttendance(models.Model):
                                  check_company=True)
     year_id = fields.Many2one(related="section_id.year_id", string="School year", store=True)
     line_ids = fields.One2many("school.attendance.line", "register_id", string="Students")
-    state = fields.Selection([("draft", "Open"), ("done", "Submitted")], default="draft", required=True, copy=False, tracking=True)
+    state = fields.Selection([("draft", "Open"), ("done", "Submitted")], string="Status", default="draft", required=True, copy=False, tracking=True)
     total = fields.Integer(string="Students listed", compute="_compute_counts", store=True)
     absent = fields.Integer(compute="_compute_counts", store=True)
     rate = fields.Float(string="Attendance %", compute="_compute_counts", store=True, aggregator="avg")

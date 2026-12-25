@@ -140,7 +140,7 @@ class SchoolConcession(models.Model):
     kind = fields.Selection([("percent", "Percentage"), ("fixed", "Fixed amount for the year")], required=True, default="percent")
     value = fields.Float(required=True, tracking=True)
     head_ids = fields.Many2many("school.fee.head", string="Only for", check_company=True, help="Leave empty to apply to all fees of the plan.")
-    state = fields.Selection([("draft", "To approve"), ("approved", "Approved"), ("refused", "Refused")], default="draft",
+    state = fields.Selection([("draft", "To approve"), ("approved", "Approved"), ("refused", "Refused")], string="Status", default="draft",
                              required=True, tracking=True, copy=False)
 
     @api.constrains("value", "kind")

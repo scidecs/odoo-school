@@ -66,7 +66,7 @@ class SchoolBed(models.Model):
     hostel_id = fields.Many2one(related="room_id.hostel_id", store=True)
     date_start = fields.Date(string="Moved in", required=True, default=fields.Date.context_today)
     date_end = fields.Date(string="Moved out", readonly=True, copy=False)
-    state = fields.Selection([("active", "Resident"), ("ended", "Moved out")], default="active", required=True, copy=False)
+    state = fields.Selection([("active", "Resident"), ("ended", "Moved out")], string="Status", default="active", required=True, copy=False)
 
     @api.depends("student_id", "room_id")
     def _compute_display_name(self):

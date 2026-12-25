@@ -28,7 +28,9 @@
                     <field name="line_ids" readonly="state == 'done'">
                         <tree editable="bottom" create="0" default_order="id" limit="100" decoration-danger="status == 'absent'" decoration-warning="status in ('late', 'half')" decoration-muted="status == 'leave'">
                             <field name="roll_no"/><field name="student_id" readonly="1" force_save="1" options="{'no_open': True}"/>
-                            <field name="status" widget="selection_badge" options="{'horizontal': true}"/><field name="remark"/><field name="notified" optional="show"/>
+                            <field name="status" widget="selection_badge" options="{'horizontal': true}" column_invisible="parent.state == 'done'"/>
+                            <field name="status" widget="badge" column_invisible="parent.state != 'done'" decoration-success="status == 'present'" decoration-danger="status == 'absent'" decoration-warning="status in ('late', 'half')"/>
+                            <field name="remark"/><field name="notified" optional="show"/>
                         </tree>
                     </field>
                 </sheet>

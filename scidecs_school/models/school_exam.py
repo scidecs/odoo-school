@@ -66,7 +66,7 @@ class SchoolExam(models.Model):
     paper_ids = fields.One2many("school.exam.paper", "exam_id", string="Papers", copy=True)
     mark_ids = fields.One2many("school.mark", "exam_id", string="Marks")
     card_ids = fields.One2many("school.report.card", "exam_id", string="Report cards")
-    state = fields.Selection([("draft", "Planned"), ("marks", "Marks entry"), ("published", "Published")],
+    state = fields.Selection([("draft", "Planned"), ("marks", "Marks entry"), ("published", "Published")], string="Status",
                              default="draft", required=True, tracking=True, copy=False)
     mark_count = fields.Integer(string="Marks to enter", compute="_compute_progress")
     pending_count = fields.Integer(string="Still missing", compute="_compute_progress")

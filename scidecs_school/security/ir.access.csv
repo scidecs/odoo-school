@@ -1,0 +1,141 @@
+id,name,model_id,group_id/id,operation,domain
+access_school_usage_settings,school.usage.settings,school.usage.settings,base.group_system,crud,
+access_school_year_teacher,"School: school.year, teacher",school.year,scidecs_school.group_school_teacher,r,
+access_school_year_fees,"School: school.year, fees",school.year,scidecs_school.group_school_fees,r,
+access_school_year_office,"School: school.year, office",school.year,scidecs_school.group_school_office,crud,
+rule_school_year_company,"School: school.year, own companies",school.year,,crud,"[('company_id', 'in', company_ids)]"
+access_school_term_teacher,"School: school.term, teacher",school.term,scidecs_school.group_school_teacher,r,
+access_school_term_fees,"School: school.term, fees",school.term,scidecs_school.group_school_fees,r,
+access_school_term_office,"School: school.term, office",school.term,scidecs_school.group_school_office,crud,
+rule_school_term_company,"School: school.term, own companies",school.term,,crud,"[('company_id', 'in', company_ids)]"
+access_school_room_teacher,"School: school.room, teacher",school.room,scidecs_school.group_school_teacher,r,
+access_school_room_fees,"School: school.room, fees",school.room,scidecs_school.group_school_fees,r,
+access_school_room_office,"School: school.room, office",school.room,scidecs_school.group_school_office,crud,
+rule_school_room_company,"School: school.room, own companies",school.room,,crud,"[('company_id', 'in', company_ids)]"
+access_school_subject_teacher,"School: school.subject, teacher",school.subject,scidecs_school.group_school_teacher,r,
+access_school_subject_fees,"School: school.subject, fees",school.subject,scidecs_school.group_school_fees,r,
+access_school_subject_office,"School: school.subject, office",school.subject,scidecs_school.group_school_office,crud,
+rule_school_subject_company,"School: school.subject, own companies",school.subject,,crud,"[('company_id', 'in', company_ids)]"
+access_school_grade_teacher,"School: school.grade, teacher",school.grade,scidecs_school.group_school_teacher,r,
+access_school_grade_fees,"School: school.grade, fees",school.grade,scidecs_school.group_school_fees,r,
+access_school_grade_office,"School: school.grade, office",school.grade,scidecs_school.group_school_office,crud,
+rule_school_grade_company,"School: school.grade, own companies",school.grade,,crud,"[('company_id', 'in', company_ids)]"
+access_school_period_teacher,"School: school.period, teacher",school.period,scidecs_school.group_school_teacher,r,
+access_school_period_fees,"School: school.period, fees",school.period,scidecs_school.group_school_fees,r,
+access_school_period_office,"School: school.period, office",school.period,scidecs_school.group_school_office,crud,
+rule_school_period_company,"School: school.period, own companies",school.period,,crud,"[('company_id', 'in', company_ids)]"
+access_school_section_teacher,"School: school.section, teacher",school.section,scidecs_school.group_school_teacher,r,"[('teacher_user_ids', 'in', [user.id])]"
+access_school_section_fees,"School: school.section, fees",school.section,scidecs_school.group_school_fees,r,
+access_school_section_office,"School: school.section, office",school.section,scidecs_school.group_school_office,crud,
+rule_school_section_company,"School: school.section, own companies",school.section,,crud,"[('company_id', 'in', company_ids)]"
+access_school_allocation_teacher,"School: school.allocation, teacher",school.allocation,scidecs_school.group_school_teacher,r,"[('section_id.teacher_user_ids', 'in', [user.id])]"
+access_school_allocation_office,"School: school.allocation, office",school.allocation,scidecs_school.group_school_office,crud,
+rule_school_allocation_company,"School: school.allocation, own companies",school.allocation,,crud,"[('company_id', 'in', company_ids)]"
+access_school_grade_scale_teacher,"School: school.grade.scale, teacher",school.grade.scale,scidecs_school.group_school_teacher,r,
+access_school_grade_scale_office,"School: school.grade.scale, office",school.grade.scale,scidecs_school.group_school_office,crud,
+rule_school_grade_scale_company,"School: school.grade.scale, own companies",school.grade.scale,,crud,"[('company_id', 'in', company_ids)]"
+access_school_grade_scale_line_teacher,"School: school.grade.scale.line, teacher",school.grade.scale.line,scidecs_school.group_school_teacher,r,
+access_school_grade_scale_line_office,"School: school.grade.scale.line, office",school.grade.scale.line,scidecs_school.group_school_office,crud,
+rule_school_grade_scale_line_company,"School: school.grade.scale.line, own companies",school.grade.scale.line,,crud,"[('company_id', 'in', company_ids)]"
+access_school_student_teacher,"School: school.student, teacher",school.student,scidecs_school.group_school_teacher,r,"[('section_id.teacher_user_ids', 'in', [user.id])]"
+access_school_student_fees,"School: school.student, fees",school.student,scidecs_school.group_school_fees,r,
+access_school_student_office,"School: school.student, office",school.student,scidecs_school.group_school_office,cru,
+access_school_student_manager,"School: school.student, manager",school.student,scidecs_school.group_school_manager,crud,
+access_school_student_portal,"School: school.student, portal",school.student,base.group_portal,r,"[('portal_partner_ids', 'in', [user.partner_id.id])]"
+rule_school_student_company,"School: school.student, own companies",school.student,,crud,"[('company_id', 'in', company_ids)]"
+access_school_student_guardian_teacher,"School: school.student.guardian, teacher",school.student.guardian,scidecs_school.group_school_teacher,r,"[('student_id.section_id.teacher_user_ids', 'in', [user.id])]"
+access_school_student_guardian_fees,"School: school.student.guardian, fees",school.student.guardian,scidecs_school.group_school_fees,r,
+access_school_student_guardian_office,"School: school.student.guardian, office",school.student.guardian,scidecs_school.group_school_office,crud,
+rule_school_student_guardian_company,"School: school.student.guardian, own companies",school.student.guardian,,crud,"[('company_id', 'in', company_ids)]"
+access_school_guardian_teacher,"School: school.guardian, teacher",school.guardian,scidecs_school.group_school_teacher,r,"[('link_ids.student_id.section_id.teacher_user_ids', 'in', [user.id])]"
+access_school_guardian_fees,"School: school.guardian, fees",school.guardian,scidecs_school.group_school_fees,r,
+access_school_guardian_office,"School: school.guardian, office",school.guardian,scidecs_school.group_school_office,cru,
+access_school_guardian_manager,"School: school.guardian, manager",school.guardian,scidecs_school.group_school_manager,crud,
+rule_school_guardian_company,"School: school.guardian, own companies",school.guardian,,crud,"[('company_id', 'in', company_ids)]"
+access_school_enrolment_teacher,"School: school.enrolment, teacher",school.enrolment,scidecs_school.group_school_teacher,r,"[('student_id.section_id.teacher_user_ids', 'in', [user.id])]"
+access_school_enrolment_fees,"School: school.enrolment, fees",school.enrolment,scidecs_school.group_school_fees,r,
+access_school_enrolment_office,"School: school.enrolment, office",school.enrolment,scidecs_school.group_school_office,cru,
+access_school_enrolment_manager,"School: school.enrolment, manager",school.enrolment,scidecs_school.group_school_manager,crud,
+rule_school_enrolment_company,"School: school.enrolment, own companies",school.enrolment,,crud,"[('company_id', 'in', company_ids)]"
+access_school_document_office,"School: school.document, office",school.document,scidecs_school.group_school_office,crud,
+rule_school_document_company,"School: school.document, own companies",school.document,,crud,"[('company_id', 'in', company_ids)]"
+access_school_admission_office,"School: school.admission, office",school.admission,scidecs_school.group_school_office,crud,
+rule_school_admission_company,"School: school.admission, own companies",school.admission,,crud,"[('company_id', 'in', company_ids)]"
+access_school_attendance_teacher,"School: school.attendance, teacher",school.attendance,scidecs_school.group_school_teacher,cru,"[('section_id.teacher_user_ids', 'in', [user.id])]"
+access_school_attendance_office,"School: school.attendance, office",school.attendance,scidecs_school.group_school_office,crud,
+rule_school_attendance_company,"School: school.attendance, own companies",school.attendance,,crud,"[('company_id', 'in', company_ids)]"
+access_school_attendance_line_teacher,"School: school.attendance.line, teacher",school.attendance.line,scidecs_school.group_school_teacher,crud,"[('register_id.section_id.teacher_user_ids', 'in', [user.id])]"
+access_school_attendance_line_office,"School: school.attendance.line, office",school.attendance.line,scidecs_school.group_school_office,crud,
+access_school_attendance_line_portal,"School: school.attendance.line, portal",school.attendance.line,base.group_portal,r,"[('state', '=', 'done'), ('student_id.portal_partner_ids', 'in', [user.partner_id.id])]"
+rule_school_attendance_line_company,"School: school.attendance.line, own companies",school.attendance.line,,crud,"[('company_id', 'in', company_ids)]"
+access_school_event_teacher,"School: school.event, teacher",school.event,scidecs_school.group_school_teacher,r,
+access_school_event_fees,"School: school.event, fees",school.event,scidecs_school.group_school_fees,r,
+access_school_event_office,"School: school.event, office",school.event,scidecs_school.group_school_office,crud,
+access_school_event_portal,"School: school.event, portal",school.event,base.group_portal,r,"[('audience', '=', 'all'), '|', ('grade_ids', '=', False), ('grade_ids.section_ids.student_ids.portal_partner_ids', 'in', [user.partner_id.id])]"
+rule_school_event_company,"School: school.event, own companies",school.event,,crud,"[('company_id', 'in', company_ids)]"
+access_school_slot_teacher,"School: school.slot, teacher",school.slot,scidecs_school.group_school_teacher,r,
+access_school_slot_office,"School: school.slot, office",school.slot,scidecs_school.group_school_office,crud,
+access_school_slot_portal,"School: school.slot, portal",school.slot,base.group_portal,r,"[('section_id.timetable_published', '=', True), ('section_id.student_ids.portal_partner_ids', 'in', [user.partner_id.id])]"
+rule_school_slot_company,"School: school.slot, own companies",school.slot,,crud,"[('company_id', 'in', company_ids)]"
+access_school_exam_teacher,"School: school.exam, teacher",school.exam,scidecs_school.group_school_teacher,r,"[('section_ids.teacher_user_ids', 'in', [user.id])]"
+access_school_exam_office,"School: school.exam, office",school.exam,scidecs_school.group_school_office,crud,
+rule_school_exam_company,"School: school.exam, own companies",school.exam,,crud,"[('company_id', 'in', company_ids)]"
+access_school_exam_paper_teacher,"School: school.exam.paper, teacher",school.exam.paper,scidecs_school.group_school_teacher,r,"[('exam_id.section_ids.teacher_user_ids', 'in', [user.id])]"
+access_school_exam_paper_office,"School: school.exam.paper, office",school.exam.paper,scidecs_school.group_school_office,crud,
+rule_school_exam_paper_company,"School: school.exam.paper, own companies",school.exam.paper,,crud,"[('company_id', 'in', company_ids)]"
+access_school_mark_teacher,"School: school.mark, teacher",school.mark,scidecs_school.group_school_teacher,r,"['|', ('teacher_user_id', '=', user.id), ('section_id.class_teacher_id.user_id', '=', user.id)]"
+access_school_mark_teacher_1,"School: school.mark, teacher",school.mark,scidecs_school.group_school_teacher,u,"[('teacher_user_id', '=', user.id)]"
+access_school_mark_office,"School: school.mark, office",school.mark,scidecs_school.group_school_office,crud,
+access_school_mark_portal,"School: school.mark, portal",school.mark,base.group_portal,r,"[('exam_id.state', '=', 'published'), ('student_id.portal_partner_ids', 'in', [user.partner_id.id])]"
+rule_school_mark_company,"School: school.mark, own companies",school.mark,,crud,"[('company_id', 'in', company_ids)]"
+access_school_report_card_teacher,"School: school.report.card, teacher",school.report.card,scidecs_school.group_school_teacher,ru,"[('section_id.class_teacher_id.user_id', '=', user.id)]"
+access_school_report_card_office,"School: school.report.card, office",school.report.card,scidecs_school.group_school_office,crud,
+access_school_report_card_portal,"School: school.report.card, portal",school.report.card,base.group_portal,r,"[('exam_id.state', '=', 'published'), ('student_id.portal_partner_ids', 'in', [user.partner_id.id])]"
+rule_school_report_card_company,"School: school.report.card, own companies",school.report.card,,crud,"[('company_id', 'in', company_ids)]"
+access_school_fee_head_fees,"School: school.fee.head, fees",school.fee.head,scidecs_school.group_school_fees,crud,
+rule_school_fee_head_company,"School: school.fee.head, own companies",school.fee.head,,crud,"[('company_id', 'in', company_ids)]"
+access_school_fee_plan_fees,"School: school.fee.plan, fees",school.fee.plan,scidecs_school.group_school_fees,crud,
+rule_school_fee_plan_company,"School: school.fee.plan, own companies",school.fee.plan,,crud,"[('company_id', 'in', company_ids)]"
+access_school_fee_plan_line_fees,"School: school.fee.plan.line, fees",school.fee.plan.line,scidecs_school.group_school_fees,crud,
+rule_school_fee_plan_line_company,"School: school.fee.plan.line, own companies",school.fee.plan.line,,crud,"[('company_id', 'in', company_ids)]"
+access_school_fee_instalment_fees,"School: school.fee.instalment, fees",school.fee.instalment,scidecs_school.group_school_fees,crud,
+rule_school_fee_instalment_company,"School: school.fee.instalment, own companies",school.fee.instalment,,crud,"[('company_id', 'in', company_ids)]"
+access_school_concession_fees,"School: school.concession, fees",school.concession,scidecs_school.group_school_fees,crud,
+rule_school_concession_company,"School: school.concession, own companies",school.concession,,crud,"[('company_id', 'in', company_ids)]"
+access_school_fee_fees,"School: school.fee, fees",school.fee,scidecs_school.group_school_fees,crud,
+access_school_fee_portal,"School: school.fee, portal",school.fee,base.group_portal,r,"[('payer_id', '=', user.partner_id.id), ('student_id.portal_partner_ids', 'in', [user.partner_id.id])]"
+rule_school_fee_company,"School: school.fee, own companies",school.fee,,crud,"[('company_id', 'in', company_ids)]"
+access_school_book_teacher,"School: school.book, teacher",school.book,scidecs_school.group_school_teacher,r,
+access_school_book_office,"School: school.book, office",school.book,scidecs_school.group_school_office,crud,
+rule_school_book_company,"School: school.book, own companies",school.book,,crud,"[('company_id', 'in', company_ids)]"
+access_school_book_copy_teacher,"School: school.book.copy, teacher",school.book.copy,scidecs_school.group_school_teacher,r,
+access_school_book_copy_office,"School: school.book.copy, office",school.book.copy,scidecs_school.group_school_office,crud,
+rule_school_book_copy_company,"School: school.book.copy, own companies",school.book.copy,,crud,"[('company_id', 'in', company_ids)]"
+access_school_book_loan_office,"School: school.book.loan, office",school.book.loan,scidecs_school.group_school_office,crud,
+access_school_book_loan_portal,"School: school.book.loan, portal",school.book.loan,base.group_portal,r,"[('student_id.portal_partner_ids', 'in', [user.partner_id.id])]"
+rule_school_book_loan_company,"School: school.book.loan, own companies",school.book.loan,,crud,"[('company_id', 'in', company_ids)]"
+access_school_vehicle_office,"School: school.vehicle, office",school.vehicle,scidecs_school.group_school_office,crud,
+rule_school_vehicle_company,"School: school.vehicle, own companies",school.vehicle,,crud,"[('company_id', 'in', company_ids)]"
+access_school_route_office,"School: school.route, office",school.route,scidecs_school.group_school_office,crud,
+rule_school_route_company,"School: school.route, own companies",school.route,,crud,"[('company_id', 'in', company_ids)]"
+access_school_route_stop_office,"School: school.route.stop, office",school.route.stop,scidecs_school.group_school_office,crud,
+rule_school_route_stop_company,"School: school.route.stop, own companies",school.route.stop,,crud,"[('company_id', 'in', company_ids)]"
+access_school_hostel_office,"School: school.hostel, office",school.hostel,scidecs_school.group_school_office,crud,
+rule_school_hostel_company,"School: school.hostel, own companies",school.hostel,,crud,"[('company_id', 'in', company_ids)]"
+access_school_hostel_room_office,"School: school.hostel.room, office",school.hostel.room,scidecs_school.group_school_office,crud,
+rule_school_hostel_room_company,"School: school.hostel.room, own companies",school.hostel.room,,crud,"[('company_id', 'in', company_ids)]"
+access_school_bed_office,"School: school.bed, office",school.bed,scidecs_school.group_school_office,crud,
+rule_school_bed_company,"School: school.bed, own companies",school.bed,,crud,"[('company_id', 'in', company_ids)]"
+access_school_bus_pass_office,"School: school.bus.pass, office",school.bus.pass,scidecs_school.group_school_office,crud,
+access_school_bus_pass_portal,"School: school.bus.pass, portal",school.bus.pass,base.group_portal,r,"[('student_id.portal_partner_ids', 'in', [user.partner_id.id])]"
+rule_school_bus_pass_company,"School: school.bus.pass, own companies",school.bus.pass,,crud,"[('company_id', 'in', company_ids)]"
+access_school_certificate_office,"School: school.certificate, office",school.certificate,scidecs_school.group_school_office,cru,
+access_school_certificate_manager,"School: school.certificate, manager",school.certificate,scidecs_school.group_school_manager,crud,
+rule_school_certificate_company,"School: school.certificate, own companies",school.certificate,,crud,"[('company_id', 'in', company_ids)]"
+access_school_fee_generate_fees,"School: school.fee.generate, fees",school.fee.generate,scidecs_school.group_school_fees,crud,
+access_school_fee_charge_fees,"School: school.fee.charge, fees",school.fee.charge,scidecs_school.group_school_fees,crud,
+access_school_promotion_office,"School: school.promotion, office",school.promotion,scidecs_school.group_school_office,crud,
+access_school_promotion_line_office,"School: school.promotion.line, office",school.promotion.line,scidecs_school.group_school_office,crud,
+access_school_setup_manager,"School: school.setup, manager",school.setup,scidecs_school.group_school_manager,crud,
+access_school_overview_teacher,"School: school.overview, teacher",school.overview,scidecs_school.group_school_teacher,crud,
+access_school_overview_fees,"School: school.overview, fees",school.overview,scidecs_school.group_school_fees,crud,

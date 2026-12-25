@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_school_book_list" model="ir.ui.view">
+        <field name="name">school.book.list</field>
+        <field name="model">school.book</field>
+        <field name="arch" type="xml">
+            <list><field name="name"/><field name="author"/><field name="category" optional="show"/><field name="shelf" optional="show"/><field name="isbn" optional="hide"/><field name="copies_free"/><field name="copies_total"/><field name="company_id" groups="base.group_multi_company" optional="hide"/></list>
+        </field>
+    </record>
+
+    <record id="view_school_book_form" model="ir.ui.view">
+        <field name="name">school.book.form</field>
+        <field name="model">school.book</field>
+        <field name="arch" type="xml">
+            <form><sheet><field name="company_id" invisible="1"/><div class="oe_title"><h1><field name="name" placeholder="Title"/></h1></div>
+                <group><group><field name="author"/><field name="publisher"/><field name="isbn"/></group><group><field name="category"/><field name="shelf"/><field name="copies_free"/><field name="company_id" groups="base.group_multi_company"/></group></group>
+                <field name="copy_ids"><list editable="bottom"><field name="name"/><field name="is_lost"/><field name="state" widget="badge" decoration-success="state == 'free'"/></list></field></sheet></form>
+        </field>
+    </record>
+
+    <record id="view_school_book_search" model="ir.ui.view">
+        <field name="name">school.book.search</field>
+        <field name="model">school.book</field>
+        <field name="arch" type="xml">
+            <search><field name="name" filter_domain="['|', '|', ('name', 'ilike', self), ('author', 'ilike', self), ('isbn', 'ilike', self)]"/><field name="category"/><field name="copy_ids" string="Accession no." filter_domain="[('copy_ids.name', 'ilike', self)]"/><filter name="free" string="Available" domain="[('copies_free', '&gt;', 0)]"/></search>
+        </field>
+    </record>
+
+    <record id="action_school_book" model="ir.actions.act_window">
+        <field name="name">Books</field>
+        <field name="res_model">school.book</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Add a book</p><p>Give every copy its own number, so you always know who has it.</p></field>
+    </record>
+
+    <record id="view_school_book_loan_list" model="ir.ui.view">
+        <field name="name">school.book.loan.list</field>
+        <field name="model">school.book.loan</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="state == 'issued' and days_late &gt; 0"><field name="company_id" column_invisible="True"/><field name="currency_id" column_invisible="True"/><field name="copy_id"/><field name="student_id"/><field name="employee_id" optional="show"/><field name="date_issue"/><field name="date_due"/><field name="date_return" optional="show"/><field name="days_late"/><field name="fine"/><field name="state" widget="badge" decoration-success="state == 'returned'"/><button name="action_return" type="object" string="Return" icon="check" invisible="state != 'issued'"/></list>
+        </field>
+    </record>
+
+    <record id="view_school_book_loan_form" model="ir.ui.view">
+        <field name="name">school.book.loan.form</field>
+        <field name="model">school.book.loan</field>
+        <field name="arch" type="xml">
+            <form><header><button name="action_return" type="object" string="Return" class="btn-primary" invisible="state != 'issued' or not id"/><button name="action_lost" type="object" string="Lost" invisible="state != 'issued' or not id"/>
+                <button name="action_charge_fine" type="object" string="Charge fine" invisible="state == 'issued' or fine == 0 or fine_state != 'open'" groups="scidecs_school.group_school_fees"/><button name="action_waive" type="object" string="Waive fine" invisible="state == 'issued' or fine == 0 or fine_state != 'open'"/><field name="state" widget="statusbar" statusbar_visible="issued,returned"/></header><sheet>
+                <field name="company_id" invisible="1"/><field name="currency_id" invisible="1"/>
+                <group><group><field name="copy_id" readonly="id" options="{'no_create': True}"/><field name="student_id" readonly="id or employee_id" options="{'no_create': True}"/><field name="employee_id" readonly="id or student_id" options="{'no_create': True}"/></group>
+                <group><field name="date_issue" readonly="state != 'issued'"/><field name="date_due" readonly="state != 'issued'"/><field name="date_return"/><field name="days_late"/><field name="fine"/><field name="fine_state" invisible="fine == 0"/></group></group></sheet></form>
+        </field>
+    </record>
+
+    <record id="view_school_book_loan_search" model="ir.ui.view">
+        <field name="name">school.book.loan.search</field>
+        <field name="model">school.book.loan</field>
+        <field name="arch" type="xml">
+            <search><field name="copy_id"/><field name="student_id"/><field name="employee_id"/><filter name="out" string="On loan" domain="[('state', '=', 'issued')]"/><filter name="late" string="Late" domain="[('state', '=', 'issued'), ('date_due', '&lt;', context_today().strftime('%Y-%m-%d'))]"/></search>
+        </field>
+    </record>
+
+    <record id="action_school_book_loan" model="ir.actions.act_window">
+        <field name="name">Loans</field>
+        <field name="res_model">school.book.loan</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_out': 1}</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Lend a book</p><p>Choose the copy and the borrower. The return date and the fine follow your library rules in Settings.</p></field>
+    </record>
+
+    <record id="view_school_vehicle_list" model="ir.ui.view">
+        <field name="name">school.vehicle.list</field>
+        <field name="model">school.vehicle</field>
+        <field name="arch" type="xml">
+            <list editable="bottom"><field name="company_id" column_invisible="True"/><field name="name"/><field name="seats"/><field name="driver_id"/><field name="driver_phone"/><field name="attendant_name"/></list>
+        </field>
+    </record>
+
+    <record id="action_school_vehicle" model="ir.actions.act_window">
+        <field name="name">Vehicles</field>
+        <field name="res_model">school.vehicle</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <record id="view_school_route_list" model="ir.ui.view">
+        <field name="name">school.route.list</field>
+        <field name="model">school.route</field>
+        <field name="arch" type="xml">
+            <list><field name="name"/><field name="vehicle_id"/><field name="riders"/><field name="seats"/><field name="company_id" groups="base.group_multi_company" optional="hide"/></list>
+        </field>
+    </record>
+
+    <record id="view_school_route_form" model="ir.ui.view">
+        <field name="name">school.route.form</field>
+        <field name="model">school.route</field>
+        <field name="arch" type="xml">
+            <form><sheet><field name="company_id" invisible="1"/><group><group><field name="name"/><field name="vehicle_id"/></group><group><field name="riders"/><field name="seats"/><field name="company_id" groups="base.group_multi_company"/></group></group>
+                <notebook><page string="Stops"><field name="stop_ids"><list editable="bottom"><field name="sequence" widget="handle"/><field name="currency_id" column_invisible="True"/><field name="name"/><field name="time_pickup" widget="float_time"/><field name="time_drop" widget="float_time"/><field name="fee"/></list></field></page>
+                <page string="Students"><field name="pass_ids" readonly="1"><list><field name="student_id"/><field name="stop_id"/><field name="direction"/><field name="state" widget="badge"/></list></field></page></notebook></sheet></form>
+        </field>
+    </record>
+
+    <record id="action_school_route" model="ir.actions.act_window">
+        <field name="name">Routes</field>
+        <field name="res_model">school.route</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Add a bus route</p><p>List the stops in order with their times. Passes stop when the bus is full.</p></field>
+    </record>
+
+    <record id="view_school_bus_pass_list" model="ir.ui.view">
+        <field name="name">school.bus.pass.list</field>
+        <field name="model">school.bus.pass</field>
+        <field name="arch" type="xml">
+            <list><field name="student_id"/><field name="section_id"/><field name="route_id"/><field name="stop_id"/><field name="direction"/><field name="date_start"/><field name="date_end" optional="show"/><field name="state" widget="badge" decoration-success="state == 'active'"/><field name="company_id" groups="base.group_multi_company" optional="hide"/></list>
+        </field>
+    </record>
+
+    <record id="view_school_bus_pass_form" model="ir.ui.view">
+        <field name="name">school.bus.pass.form</field>
+        <field name="model">school.bus.pass</field>
+        <field name="arch" type="xml">
+            <form><header><button name="action_charge" type="object" string="Charge fee" class="btn-primary" invisible="state != 'active' or not id" groups="scidecs_school.group_school_fees"/><button name="action_end" type="object" string="End pass" invisible="state != 'active' or not id"/><button name="%(report_bus_pass)d" type="action" string="Print" invisible="state != 'active' or not id"/><field name="state" widget="statusbar"/></header><sheet>
+                <field name="company_id" invisible="1"/><group><group><field name="student_id" readonly="state == 'ended'" options="{'no_create': True}"/><field name="route_id" readonly="state == 'ended'"/><field name="stop_id" readonly="state == 'ended'" options="{'no_create': True}"/><field name="direction"/></group>
+                <group><field name="date_start"/><field name="date_end"/><field name="time_pickup" widget="float_time"/><field name="time_drop" widget="float_time"/><field name="vehicle_name"/></group></group></sheet></form>
+        </field>
+    </record>
+
+    <record id="view_school_bus_pass_search" model="ir.ui.view">
+        <field name="name">school.bus.pass.search</field>
+        <field name="model">school.bus.pass</field>
+        <field name="arch" type="xml">
+            <search><field name="student_id"/><field name="route_id"/><field name="stop_id"/><filter name="active" string="Active" domain="[('state', '=', 'active')]"/><group><filter name="group_route" string="Route" context="{'group_by': 'route_id'}"/><filter name="group_stop" string="Stop" context="{'group_by': 'stop_id'}"/></group></search>
+        </field>
+    </record>
+
+    <record id="action_school_bus_pass" model="ir.actions.act_window">
+        <field name="name">Bus Passes</field>
+        <field name="res_model">school.bus.pass</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_active': 1}</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Give a student a bus pass</p><p>Parents see the stop, the times and the driver's phone on the portal.</p></field>
+    </record>
+
+    <record id="view_school_hostel_list" model="ir.ui.view">
+        <field name="name">school.hostel.list</field>
+        <field name="model">school.hostel</field>
+        <field name="arch" type="xml">
+            <list><field name="name"/><field name="kind"/><field name="warden_id"/><field name="company_id" groups="base.group_multi_company" optional="hide"/></list>
+        </field>
+    </record>
+
+    <record id="view_school_hostel_form" model="ir.ui.view">
+        <field name="name">school.hostel.form</field>
+        <field name="model">school.hostel</field>
+        <field name="arch" type="xml">
+            <form><sheet><field name="company_id" invisible="1"/><group><group><field name="name"/><field name="kind"/></group><group><field name="warden_id"/><field name="company_id" groups="base.group_multi_company"/></group></group>
+                <field name="room_ids"><list editable="bottom"><field name="currency_id" column_invisible="True"/><field name="name"/><field name="beds"/><field name="beds_free"/><field name="fee"/></list></field></sheet></form>
+        </field>
+    </record>
+
+    <record id="action_school_hostel" model="ir.actions.act_window">
+        <field name="name">Hostels</field>
+        <field name="res_model">school.hostel</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Add a hostel</p><p>List its rooms and beds. A room cannot take more students than it has beds.</p></field>
+    </record>
+
+    <record id="view_school_bed_list" model="ir.ui.view">
+        <field name="name">school.bed.list</field>
+        <field name="model">school.bed</field>
+        <field name="arch" type="xml">
+            <list><field name="student_id"/><field name="hostel_id"/><field name="room_id"/><field name="date_start"/><field name="date_end" optional="show"/><field name="state" widget="badge" decoration-success="state == 'active'"/><field name="company_id" groups="base.group_multi_company" optional="hide"/></list>
+        </field>
+    </record>
+
+    <record id="view_school_bed_form" model="ir.ui.view">
+        <field name="name">school.bed.form</field>
+        <field name="model">school.bed</field>
+        <field name="arch" type="xml">
+            <form><header><button name="action_charge" type="object" string="Charge fee" class="btn-primary" invisible="state != 'active' or not id" groups="scidecs_school.group_school_fees"/><button name="action_end" type="object" string="Move out" invisible="state != 'active' or not id"/><field name="state" widget="statusbar"/></header><sheet>
+                <field name="company_id" invisible="1"/><group><group><field name="student_id" readonly="state == 'ended'" options="{'no_create': True}"/><field name="room_id" readonly="state == 'ended'" options="{'no_create': True}"/></group><group><field name="date_start"/><field name="date_end"/></group></group></sheet></form>
+        </field>
+    </record>
+
+    <record id="view_school_bed_search" model="ir.ui.view">
+        <field name="name">school.bed.search</field>
+        <field name="model">school.bed</field>
+        <field name="arch" type="xml">
+            <search><field name="student_id"/><field name="room_id"/><field name="hostel_id"/><filter name="active" string="Residents" domain="[('state', '=', 'active')]"/><group><filter name="group_hostel" string="Hostel" context="{'group_by': 'hostel_id'}"/><filter name="group_room" string="Room" context="{'group_by': 'room_id'}"/></group></search>
+        </field>
+    </record>
+
+    <record id="action_school_bed" model="ir.actions.act_window">
+        <field name="name">Residents</field>
+        <field name="res_model">school.bed</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_active': 1}</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Give a student a hostel place</p><p>Choose the student and a room with a free bed.</p></field>
+    </record>
+</odoo>

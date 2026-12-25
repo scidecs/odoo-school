@@ -11,6 +11,15 @@
         <field name="dpi">110</field>
     </record>
 
+    <record id="paperformat_school_timetable" model="report.paperformat">
+        <field name="name">School timetable</field>
+        <field name="format">A4</field>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">32</field><field name="margin_bottom">18</field><field name="margin_left">7</field><field name="margin_right">7</field>
+        <field name="header_spacing">28</field>
+        <field name="dpi">90</field>
+    </record>
+
     <record id="report_card" model="ir.actions.report">
         <field name="name">Report Card</field>
         <field name="model">school.report.card</field>
@@ -150,6 +159,7 @@
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">scidecs_school.document_timetable</field>
         <field name="binding_model_id" ref="model_school_section"/>
+        <field name="paperformat_id" ref="paperformat_school_timetable"/>
     </record>
     <template id="timetable_table">
         <table class="table table-sm table-bordered text-center">
@@ -164,7 +174,7 @@
         <t t-call="web.html_container"><t t-foreach="docs" t-as="section"><t t-call="web.external_layout">
             <t t-set="o" t-value="section"/>
             <t t-set="company" t-value="section.company_id"/>
-            <div class="page"><h2>Timetable: <span t-out="section.display_name"/></h2>
+            <div class="page" style="font-size:85%;"><h3>Timetable: <span t-out="section.display_name"/></h3>
                 <p t-if="section.class_teacher_name">Class teacher: <span t-field="section.class_teacher_name"/></p>
                 <t t-set="grid" t-value="section._timetable_grid()"/>
                 <t t-call="scidecs_school.timetable_table"/></div>
@@ -180,11 +190,11 @@
         <field name="paperformat_id" ref="paperformat_school_card"/>
     </record>
     <template id="document_id_card">
-        <t t-call="web.html_container"><t t-foreach="docs" t-as="student"><t t-call="web.basic_layout"><div class="page" style="font-size:9px;page-break-after:always;">
-            <div class="text-center" style="font-size:12px;border-bottom:1px solid #999;"><b t-out="student.company_id.name"/></div>
-            <table style="width:100%;margin-top:4px;"><tr>
-                <td style="width:30%;vertical-align:top;"><img t-if="student.image_128" t-att-src="image_data_uri(student.image_128)" style="width:62px;height:76px;object-fit:cover;" alt="Photo"/><div t-else="" style="width:62px;height:76px;border:1px solid #999;"/></td>
-                <td style="vertical-align:top;"><b style="font-size:12px;" t-out="student.name"/><br/><span t-out="student.section_name or ''"/><br/>Admission no. <b t-out="student.admission_no"/>
+        <t t-call="web.html_container"><t t-foreach="docs" t-as="student"><t t-call="web.basic_layout"><div class="page" style="font-size:19px;line-height:1.35;page-break-after:always;">
+            <div class="text-center" style="font-size:24px;border-bottom:2px solid #999;"><b t-out="student.company_id.name"/></div>
+            <table class="table table-borderless" style="margin-top:12px;"><tr>
+                <td style="width:34%;vertical-align:top;border:0;"><img t-if="student.image_128" t-att-src="image_data_uri(student.image_128)" style="width:140px;height:170px;object-fit:cover;" alt="Photo"/><div t-else="" style="width:140px;height:170px;border:2px solid #999;"/></td>
+                <td style="vertical-align:top;border:0;"><b style="font-size:26px;" t-out="student.name"/><br/><span t-out="student.section_name or ''"/><br/>Admission no. <b t-out="student.admission_no"/>
                     <t t-if="student.date_of_birth"><br/>Born <span t-field="student.date_of_birth"/></t>
                     <t t-set="guardian" t-value="student._main_guardian()"/><t t-if="guardian.phone"><br/>Emergency <b t-out="guardian.phone"/></t></td>
             </tr></table>
@@ -200,9 +210,9 @@
         <field name="paperformat_id" ref="paperformat_school_card"/>
     </record>
     <template id="document_bus_pass">
-        <t t-call="web.html_container"><t t-foreach="docs" t-as="doc"><t t-call="web.basic_layout"><div class="page" style="font-size:10px;page-break-after:always;">
-            <div class="text-center" style="font-size:12px;border-bottom:1px solid #999;"><b t-out="doc.company_id.name"/><br/>Bus pass</div>
-            <p style="margin-top:6px;"><b style="font-size:12px;" t-out="doc.student_id.name"/> (<t t-out="doc.student_id.admission_no"/>)<br/>
+        <t t-call="web.html_container"><t t-foreach="docs" t-as="doc"><t t-call="web.basic_layout"><div class="page" style="font-size:22px;line-height:1.5;page-break-after:always;">
+            <div class="text-center" style="font-size:24px;border-bottom:2px solid #999;"><b t-out="doc.company_id.name"/><br/>Bus pass</div>
+            <p style="margin-top:14px;"><b style="font-size:28px;" t-out="doc.student_id.name"/> (<t t-out="doc.student_id.admission_no"/>)<br/>
                 Route <b t-out="doc.route_name"/>, stop <b t-out="doc.stop_name"/><br/><span t-field="doc.direction"/><br/>From <span t-field="doc.date_start"/></p>
         </div></t></t></t>
     </template>

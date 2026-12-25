@@ -97,7 +97,7 @@
         <field name="arch" type="xml">
             <kanban default_group_by="day" records_draggable="0" group_create="0">
                 <templates><t t-name="card">
-                    <div class="text-muted small"><field name="time_start" widget="float_time"/> - <field name="time_end" widget="float_time"/></div>
+                    <div class="d-flex gap-1 text-muted small"><field name="time_start" widget="float_time"/><span>-</span><field name="time_end" widget="float_time"/></div>
                     <field name="subject_id" class="fw-bold"/><field name="section_id" class="text-muted small"/>
                     <div class="small"><field name="teacher_name"/> <span t-if="record.room_name.raw_value">· <field name="room_name"/></span></div>
                 </t></templates>

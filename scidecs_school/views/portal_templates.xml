@@ -50,7 +50,7 @@
                     <h5>Report cards</h5>
                     <p t-if="not cards" class="text-muted">None published yet.</p>
                     <div t-foreach="cards" t-as="card" class="d-flex justify-content-between align-items-center border-bottom py-2">
-                        <span><b t-out="card.exam_name"/><br/><t t-out="'%.2f' % card.percentage"/> % <t t-if="card.grade">, grade <t t-out="card.grade"/></t></span>
+                        <span><b t-out="card.exam_name"/><br/><t t-out="'%.2f' % card.percentage"/>&#160;%<t t-if="card.grade">, grade <t t-out="card.grade"/></t></span>
                         <a class="btn btn-secondary btn-sm" t-attf-href="/my/school/report-card/#{card.id}">Download</a>
                     </div>
                 </div></div>

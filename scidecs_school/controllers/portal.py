@@ -79,4 +79,4 @@ class SchoolPortal(CustomerPortal):
         pdf, _type = request.env["ir.actions.report"].sudo()._render_qweb_pdf("scidecs_school.report_card", card.ids)
         return request.make_response(pdf, headers=[
             ("Content-Type", "application/pdf"), ("Content-Length", len(pdf)), ("Cache-Control", "no-store"),
-            ("Content-Disposition", http.content_disposition("report-card-%s.pdf" % card.id))])
+            ("Content-Disposition", "attachment; filename=report-card-%d.pdf" % card.id)])

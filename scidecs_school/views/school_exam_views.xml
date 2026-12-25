@@ -52,7 +52,7 @@
         <field name="name">school.mark.list</field>
         <field name="model">school.mark</field>
         <field name="arch" type="xml">
-            <list editable="bottom" create="0" delete="0" default_order="student_name" limit="200" decoration-danger="status == 'absent' or (status == 'present' and not passed)" decoration-muted="status == 'pending'">
+            <list editable="bottom" create="0" delete="0" expand="1" default_order="student_name" limit="200" decoration-danger="status == 'absent' or (status == 'present' and not passed)" decoration-muted="status == 'pending'">
                 <field name="exam_state" column_invisible="True"/><field name="passed" column_invisible="True"/><field name="exam_id" optional="hide" readonly="1"/><field name="section_id" optional="hide" readonly="1"/><field name="subject_id" readonly="1"/>
                 <field name="roll_no"/><field name="student_id" readonly="1" options="{'no_open': True}"/>
                 <field name="marks" readonly="exam_state != 'marks'"/><field name="max_marks"/><field name="status" readonly="exam_state != 'marks'"/>

@@ -9,6 +9,7 @@ from odoo.fields import Command
 CHILDREN = ["Asha Venn", "Bodhi Venn", "Cara Solano", "Dev Marlowe", "Elin Prasada", "Farid Okello", "Gita Hallow", "Hugo Fenwick",
             "Isha Corwin", "Jonah Corwin", "Kavi Thornby", "Lena Quist", "Milan Ferro", "Nila Ashcombe", "Omar Pell", "Pia Rostam",
             "Rohan Wexley", "Sana Wexley", "Tara Lindqvist", "Uma Castell", "Viren Holt", "Wren Adebo", "Yara Kestrel", "Zubin Marsh"]
+BOYS = ("Bodhi", "Dev", "Farid", "Hugo", "Jonah", "Kavi", "Milan", "Omar", "Rohan", "Viren", "Zubin")
 TEACHERS = ["Meera Fielding", "Oscar Dunmore", "Rhea Callow", "Samir Tolland", "Ines Barrowe", "Leo Hartnell"]
 
 
@@ -50,7 +51,7 @@ class SchoolDemo(models.AbstractModel):
                                                           "email": "%s.%s@example.com" % (parent.split()[0].lower(), last.lower())})
             section = sections[index % 5 if index >= 12 else index % 2 + 3]
             students |= env["school.student"].create({
-                "name": name, "section_id": section.id, "gender": rng.choice(["female", "male"]), "company_id": company.id,
+                "name": name, "section_id": section.id, "gender": "male" if first in BOYS else "female", "company_id": company.id,
                 "date_of_birth": today - timedelta(days=365 * (6 + section.grade_sequence // 10) + rng.randrange(300)),
                 "guardian_link_ids": [Command.create({"guardian_id": guardian.id, "relation": "guardian", "is_primary": True})]})
         students[2].medical_alert = "Allergic to peanuts. Medicine is kept at the school office."

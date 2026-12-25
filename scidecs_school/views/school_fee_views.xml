@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_school_fee_head_list" model="ir.ui.view">
+        <field name="name">school.fee.head.list</field>
+        <field name="model">school.fee.head</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom"><field name="company_id" column_invisible="True"/><field name="sequence" widget="handle"/><field name="name"/><field name="kind"/><field name="product_id" optional="show"/><field name="company_id" groups="base.group_multi_company" optional="hide"/></tree>
+        </field>
+    </record>
+
+    <record id="action_school_fee_head" model="ir.actions.act_window">
+        <field name="name">Fee Types</field>
+        <field name="res_model">school.fee.head</field>
+        <field name="view_mode">tree</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Add your fee types</p><p>Each one uses an invoice product, which decides the income account and the taxes.</p></field>
+    </record>
+
+    <record id="view_school_fee_plan_list" model="ir.ui.view">
+        <field name="name">school.fee.plan.list</field>
+        <field name="model">school.fee.plan</field>
+        <field name="arch" type="xml">
+            <tree><field name="name"/><field name="year_id"/><field name="grade_ids" widget="many2many_tags"/><field name="currency_id" column_invisible="True"/><field name="total"/><field name="company_id" groups="base.group_multi_company" optional="hide"/></tree>
+        </field>
+    </record>
+
+    <record id="view_school_fee_plan_form" model="ir.ui.view">
+        <field name="name">school.fee.plan.form</field>
+        <field name="model">school.fee.plan</field>
+        <field name="arch" type="xml">
+            <form>
+                <header><button name="action_assign" type="object" string="Bill students" class="btn-primary" invisible="not id"/></header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box"><button name="action_open_fees" type="object" class="oe_stat_button" icon="fa-money" string="Student fees"/></div>
+                    <field name="currency_id" invisible="1"/><field name="company_id" invisible="1"/>
+                    <div class="oe_title"><h1><field name="name" placeholder="For example Class 1 to 5, 2026-27"/></h1></div>
+                    <group><group><field name="year_id"/><field name="grade_ids" widget="many2many_tags"/><field name="total"/></group>
+                    <group><field name="late_fee"/><field name="late_grace_days" invisible="not late_fee"/><field name="late_head_id" invisible="not late_fee" required="late_fee"/><field name="company_id" groups="base.group_multi_company"/></group></group>
+                    <notebook>
+                        <page string="Fees for the year"><field name="line_ids"><tree editable="bottom"><field name="currency_id" column_invisible="True"/><field name="head_id"/><field name="amount" sum="Total"/></tree></field></page>
+                        <page string="Instalments"><field name="instalment_ids"><tree editable="bottom"><field name="name"/><field name="percent" sum="Total"/><field name="date_invoice"/><field name="date_due"/></tree></field>
+                            <p class="text-muted">One invoice is made per instalment. The shares must add up to 100 %. Changing a plan does not change invoices already made.</p></page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_school_fee_plan" model="ir.actions.act_window">
+        <field name="name">Fee Plans</field>
+        <field name="res_model">school.fee.plan</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Create a fee plan</p><p>List the fees for the year, split them into instalments, then bill whole classes in one go.</p></field>
+    </record>
+
+    <record id="view_school_concession_list" model="ir.ui.view">
+        <field name="name">school.concession.list</field>
+        <field name="model">school.concession</field>
+        <field name="arch" type="xml">
+            <tree><field name="student_id"/><field name="name"/><field name="year_id"/><field name="kind"/><field name="value"/><field name="state" widget="badge" decoration-success="state == 'approved'" decoration-warning="state == 'draft'"/><field name="company_id" groups="base.group_multi_company" optional="hide"/></tree>
+        </field>
+    </record>
+
+    <record id="view_school_concession_form" model="ir.ui.view">
+        <field name="name">school.concession.form</field>
+        <field name="model">school.concession</field>
+        <field name="arch" type="xml">
+            <form><header>
+                <button name="action_approve" type="object" string="Approve" class="btn-primary" invisible="state != 'draft'" groups="scidecs_school.group_school_manager"/><button name="action_refuse" type="object" string="Refuse" invisible="state == 'refused' or not id" groups="scidecs_school.group_school_manager"/><field name="state" widget="statusbar" statusbar_visible="draft,approved"/></header><sheet><field name="company_id" invisible="1"/>
+                <group><group><field name="student_id" readonly="state == 'approved'"/><field name="year_id" readonly="state == 'approved'"/><field name="name"/></group>
+                <group><field name="kind" readonly="state == 'approved'"/><field name="value" readonly="state == 'approved'"/><field name="head_ids" widget="many2many_tags" readonly="state == 'approved'"/><field name="company_id" groups="base.group_multi_company"/></group></group>
+                <p class="text-muted">Approve concessions before billing: they are taken off every instalment. Invoices already made do not change.</p>
+            </sheet><div class="oe_chatter"><field name="message_follower_ids"/><field name="message_ids"/></div></form>
+        </field>
+    </record>
+
+    <record id="action_school_concession" model="ir.actions.act_window">
+        <field name="name">Concessions</field>
+        <field name="res_model">school.concession</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No concessions</p><p>Scholarships, sibling discounts and other reductions. A manager approves each one.</p></field>
+    </record>
+
+    <record id="view_school_fee_list" model="ir.ui.view">
+        <field name="name">school.fee.list</field>
+        <field name="model">school.fee</field>
+        <field name="arch" type="xml">
+            <tree decoration-danger="is_overdue">
+                <header><button name="action_remind" type="object" string="Email reminder"/><button name="action_charge_late_fee" type="object" string="Charge late fees"/></header>
+                <field name="student_id"/><field name="section_id"/><field name="plan_id"/><field name="payer_id" optional="hide"/><field name="currency_id" column_invisible="True"/><field name="is_overdue" column_invisible="True"/>
+                <field name="amount_billed" sum="Billed"/><field name="amount_paid" sum="Paid"/><field name="amount_due" sum="Due"/><field name="amount_coming" sum="Not billed" optional="show"/><field name="next_due" widget="remaining_days"/><field name="company_id" groups="base.group_multi_company" optional="hide"/></tree>
+        </field>
+    </record>
+
+    <record id="view_school_fee_form" model="ir.ui.view">
+        <field name="name">school.fee.form</field>
+        <field name="model">school.fee</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_create_invoices" type="object" string="Create invoices" class="btn-primary" invisible="invoice_ids or not id"/>
+                    <button name="action_receive_payment" type="object" string="Receive payment" class="btn-primary" invisible="amount_due &lt;= 0"/>
+                    <button name="action_remind" type="object" string="Email reminder" invisible="not is_overdue"/>
+                    <button name="action_charge_late_fee" type="object" string="Charge late fee" invisible="not is_overdue"/>
+                    <button name="%(report_fee_statement)d" type="action" string="Print statement" invisible="not invoice_ids"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box"><button name="action_open_invoices" type="object" class="oe_stat_button" icon="fa-file-text-o" string="Invoices"/></div>
+                    <field name="currency_id" invisible="1"/><field name="is_overdue" invisible="1"/><field name="company_id" invisible="1"/>
+                    <widget name="web_ribbon" title="Overdue" bg_color="text-bg-danger" invisible="not is_overdue"/>
+                    <group><group><field name="student_id" readonly="invoice_ids"/><field name="section_id"/><field name="plan_id" readonly="invoice_ids"/><field name="payer_id" readonly="invoice_ids"/></group>
+                    <group><field name="amount_billed"/><field name="amount_paid"/><field name="amount_due" class="fw-bold"/><field name="amount_coming"/><field name="next_due"/></group></group>
+                    <field name="invoice_ids" readonly="1"><tree decoration-muted="state == 'draft'"><field name="currency_id" column_invisible="True"/><field name="name"/><field name="school_kind"/><field name="invoice_date"/><field name="invoice_date_due"/><field name="amount_total"/><field name="amount_residual" string="Due"/><field name="state" widget="badge" decoration-success="state == 'posted'"/></tree></field>
+                </sheet><div class="oe_chatter"><field name="message_follower_ids"/><field name="message_ids"/></div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_school_fee_search" model="ir.ui.view">
+        <field name="name">school.fee.search</field>
+        <field name="model">school.fee</field>
+        <field name="arch" type="xml">
+            <search><field name="student_id"/><field name="payer_id"/><field name="section_id"/><field name="plan_id"/>
+                <filter name="due" string="Unpaid" domain="[('amount_due', '&gt;', 0)]"/><filter name="overdue" string="Overdue" domain="[('amount_due', '&gt;', 0), ('next_due', '&lt;', context_today().strftime('%Y-%m-%d'))]"/>
+                <group><filter name="group_section" string="Section" context="{'group_by': 'section_id'}"/><filter name="group_plan" string="Fee plan" context="{'group_by': 'plan_id'}"/></group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_school_fee_pivot" model="ir.ui.view">
+        <field name="name">school.fee.pivot</field>
+        <field name="model">school.fee</field>
+        <field name="arch" type="xml">
+            <pivot><field name="section_id" type="row"/><field name="amount_billed" type="measure"/><field name="amount_paid" type="measure"/><field name="amount_due" type="measure"/></pivot>
+        </field>
+    </record>
+
+    <record id="action_school_fee" model="ir.actions.act_window">
+        <field name="name">Student Fees</field>
+        <field name="res_model">school.fee</field>
+        <field name="view_mode">tree,form,pivot</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Nobody has been billed yet</p><p>Open a fee plan and press Bill students. Invoices and payments are ordinary Odoo ones.</p></field>
+    </record>
+
+    <record id="view_school_invoice_list" model="ir.ui.view">
+        <field name="name">account.move.list</field>
+        <field name="model">account.move</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <tree create="0"><field name="currency_id" column_invisible="True"/><field name="name"/><field name="school_student_id"/><field name="partner_id" string="Billed to"/><field name="school_kind"/><field name="invoice_date"/><field name="invoice_date_due"/><field name="amount_total" sum="Total"/><field name="amount_residual" string="Due" sum="Due"/><field name="payment_state" widget="badge" decoration-success="payment_state in ('paid', 'in_payment')" decoration-warning="payment_state == 'partial'"/><field name="state" widget="badge"/></tree>
+        </field>
+    </record>
+
+    <record id="action_school_invoice" model="ir.actions.act_window">
+        <field name="name">School Invoices</field>
+        <field name="res_model">account.move</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('school_student_id', '!=', False)]</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'tree', 'view_id': ref('view_school_invoice_list')}), (0, 0, {'view_mode': 'form', 'view_id': ref('account.view_move_form')})]"/>
+    </record>
+
+    <record id="view_school_fee_generate_form" model="ir.ui.view">
+        <field name="name">school.fee.generate.form</field>
+        <field name="model">school.fee.generate</field>
+        <field name="arch" type="xml">
+            <form string="Bill students"><field name="company_id" invisible="1"/><group><field name="plan_id" readonly="1" force_save="1"/><field name="section_ids" widget="many2many_tags"/></group>
+                <div class="alert alert-warning" role="alert" invisible="not skipped"><field name="skipped"/></div>
+                <field name="student_ids"><tree><field name="admission_no"/><field name="name"/><field name="section_id"/></tree></field>
+                <p class="text-muted">Students who already have invoices for this plan are left out. Invoices are posted now, except those with a later date.</p>
+                <footer><button name="action_generate" type="object" string="Create invoices" class="btn-primary"/><button special="cancel" string="Cancel" class="btn-secondary"/></footer></form>
+        </field>
+    </record>
+
+    <record id="view_school_fee_charge_form" model="ir.ui.view">
+        <field name="name">school.fee.charge.form</field>
+        <field name="model">school.fee.charge</field>
+        <field name="arch" type="xml">
+            <form string="Charge a fee"><field name="company_id" invisible="1"/><field name="currency_id" invisible="1"/><field name="loan_id" invisible="1"/>
+                <group><field name="student_ids" widget="many2many_tags"/><field name="head_id"/><field name="label" placeholder="Name of the fee type"/><field name="amount"/><field name="date_due"/></group>
+                <footer><button name="action_charge" type="object" string="Create invoice" class="btn-primary"/><button special="cancel" string="Cancel" class="btn-secondary"/></footer></form>
+        </field>
+    </record>
+</odoo>

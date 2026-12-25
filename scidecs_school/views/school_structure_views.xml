@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_school_year_list" model="ir.ui.view">
+        <field name="name">school.year.list</field>
+        <field name="model">school.year</field>
+        <field name="arch" type="xml">
+            <tree><field name="name"/><field name="date_start"/><field name="date_end"/><field name="is_current" widget="boolean"/><field name="company_id" groups="base.group_multi_company" optional="hide"/></tree>
+        </field>
+    </record>
+
+    <record id="view_school_year_form" model="ir.ui.view">
+        <field name="name">school.year.form</field>
+        <field name="model">school.year</field>
+        <field name="arch" type="xml">
+            <form><sheet><field name="company_id" invisible="1"/>
+                <group><group><field name="name"/><field name="company_id" groups="base.group_multi_company"/></group><group><field name="date_start"/><field name="date_end"/></group></group>
+                <notebook>
+                    <page string="Terms"><field name="term_ids"><tree editable="bottom"><field name="name"/><field name="date_start"/><field name="date_end"/></tree></field></page>
+                    <page string="Sections"><field name="section_ids" readonly="1"><tree><field name="display_name" string="Section"/><field name="class_teacher_id"/><field name="student_count"/></tree></field></page>
+                </notebook>
+            </sheet></form>
+        </field>
+    </record>
+
+    <record id="action_school_year" model="ir.actions.act_window">
+        <field name="name">School Years</field>
+        <field name="res_model">school.year</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="view_school_grade_list" model="ir.ui.view">
+        <field name="name">school.grade.list</field>
+        <field name="model">school.grade</field>
+        <field name="arch" type="xml">
+            <tree><field name="sequence" widget="handle"/><field name="name"/><field name="subject_ids" widget="many2many_tags"/><field name="company_id" groups="base.group_multi_company" optional="hide"/></tree>
+        </field>
+    </record>
+
+    <record id="view_school_grade_form" model="ir.ui.view">
+        <field name="name">school.grade.form</field>
+        <field name="model">school.grade</field>
+        <field name="arch" type="xml">
+            <form><sheet><field name="company_id" invisible="1"/>
+                <group><field name="name"/><field name="subject_ids" widget="many2many_tags"/><field name="company_id" groups="base.group_multi_company"/></group>
+                <field name="section_ids" readonly="1"><tree><field name="display_name" string="Section"/><field name="class_teacher_id"/><field name="student_count"/></tree></field>
+            </sheet></form>
+        </field>
+    </record>
+
+    <record id="action_school_grade" model="ir.actions.act_window">
+        <field name="name">Classes</field>
+        <field name="res_model">school.grade</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Add your classes, lowest first</p><p>The order decides where students go when they are promoted.</p></field>
+    </record>
+
+    <record id="view_school_subject_list" model="ir.ui.view">
+        <field name="name">school.subject.list</field>
+        <field name="model">school.subject</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom"><field name="sequence" widget="handle"/><field name="name"/><field name="code"/><field name="company_id" groups="base.group_multi_company" optional="hide"/></tree>
+        </field>
+    </record>
+
+    <record id="action_school_subject" model="ir.actions.act_window">
+        <field name="name">Subjects</field>
+        <field name="res_model">school.subject</field>
+        <field name="view_mode">tree</field>
+    </record>
+
+    <record id="view_school_room_list" model="ir.ui.view">
+        <field name="name">school.room.list</field>
+        <field name="model">school.room</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom"><field name="name"/><field name="capacity"/><field name="company_id" groups="base.group_multi_company" optional="hide"/></tree>
+        </field>
+    </record>
+
+    <record id="action_school_room" model="ir.actions.act_window">
+        <field name="name">Rooms</field>
+        <field name="res_model">school.room</field>
+        <field name="view_mode">tree</field>
+    </record>
+
+    <record id="view_school_period_list" model="ir.ui.view">
+        <field name="name">school.period.list</field>
+        <field name="model">school.period</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom"><field name="name"/><field name="time_start" widget="float_time"/><field name="time_end" widget="float_time"/><field name="is_break"/><field name="company_id" groups="base.group_multi_company" optional="hide"/></tree>
+        </field>
+    </record>
+
+    <record id="action_school_period" model="ir.actions.act_window">
+        <field name="name">Periods</field>
+        <field name="res_model">school.period</field>
+        <field name="view_mode">tree</field>
+    </record>
+
+    <record id="view_school_section_list" model="ir.ui.view">
+        <field name="name">school.section.list</field>
+        <field name="model">school.section</field>
+        <field name="arch" type="xml">
+            <tree><field name="display_name" string="Section"/><field name="class_teacher_id"/><field name="room_id" optional="show"/><field name="student_count" sum="Students"/><field name="capacity"/><field name="timetable_published" optional="hide"/><field name="company_id" groups="base.group_multi_company" optional="hide"/></tree>
+        </field>
+    </record>
+
+    <record id="view_school_section_form" model="ir.ui.view">
+        <field name="name">school.section.form</field>
+        <field name="model">school.section</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_number_students" type="object" string="Give roll numbers" groups="scidecs_school.group_school_office" invisible="student_count == 0" confirm="Number all enrolled students of this section alphabetically? Existing roll numbers are replaced."/>
+                    <button name="action_toggle_timetable" type="object" string="Show timetable to parents" groups="scidecs_school.group_school_office" invisible="timetable_published or not id"/>
+                    <button name="action_toggle_timetable" type="object" string="Hide timetable from parents" groups="scidecs_school.group_school_office" invisible="not timetable_published"/>
+                </header>
+                <sheet><field name="company_id" invisible="1"/>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_students" type="object" class="oe_stat_button" icon="fa-users"><field name="student_count" widget="statinfo" string="Students"/></button>
+                        <button name="action_open_timetable" type="object" class="oe_stat_button" icon="fa-calendar" string="Timetable"/>
+                    </div>
+                    <field name="timetable_published" invisible="1"/>
+                    <group>
+                        <group><field name="grade_id" options="{'no_create': True}"/><field name="name"/><field name="year_id" options="{'no_create': True}"/><field name="company_id" groups="base.group_multi_company"/></group>
+                        <group><field name="class_teacher_id"/><field name="room_id"/><field name="capacity"/></group>
+                    </group>
+                    <separator string="Subjects and teachers"/>
+                    <p class="text-muted">A teacher sees this section, and enters marks for these subjects, when their employee record is linked to a user.</p>
+                    <field name="allocation_ids"><tree editable="bottom"><field name="company_id" column_invisible="True"/><field name="subject_id"/><field name="teacher_id"/></tree></field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_school_section_search" model="ir.ui.view">
+        <field name="name">school.section.search</field>
+        <field name="model">school.section</field>
+        <field name="arch" type="xml">
+            <search><field name="grade_id"/><field name="class_teacher_id"/>
+                <filter name="current" string="This year" domain="[('year_id.is_current', '=', True)]"/>
+                <group><filter name="group_year" string="School year" context="{'group_by': 'year_id'}"/><filter name="group_grade" string="Class" context="{'group_by': 'grade_id'}"/></group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_school_section" model="ir.actions.act_window">
+        <field name="name">Sections</field>
+        <field name="res_model">school.section</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Add a section for each class</p><p>Sections belong to one school year: create new ones for the next year, then move the students.</p></field>
+    </record>
+
+    <record id="view_school_event_calendar" model="ir.ui.view">
+        <field name="name">school.event.calendar</field>
+        <field name="model">school.event</field>
+        <field name="arch" type="xml">
+            <calendar date_start="date_start" date_stop="date_end" color="kind" mode="month" event_open_popup="1"><field name="name"/><field name="kind"/></calendar>
+        </field>
+    </record>
+
+    <record id="view_school_event_list" model="ir.ui.view">
+        <field name="name">school.event.list</field>
+        <field name="model">school.event</field>
+        <field name="arch" type="xml">
+            <tree><field name="date_start"/><field name="date_end"/><field name="name"/><field name="kind"/><field name="audience"/><field name="grade_ids" widget="many2many_tags"/><field name="company_id" groups="base.group_multi_company" optional="hide"/></tree>
+        </field>
+    </record>
+
+    <record id="view_school_event_form" model="ir.ui.view">
+        <field name="name">school.event.form</field>
+        <field name="model">school.event</field>
+        <field name="arch" type="xml">
+            <form><sheet><field name="company_id" invisible="1"/>
+                <div class="oe_title"><h1><field name="name" placeholder="For example Annual sports day"/></h1></div>
+                <group><group><field name="kind"/><field name="date_start"/><field name="date_end"/></group><group><field name="audience"/><field name="grade_ids" widget="many2many_tags"/><field name="company_id" groups="base.group_multi_company"/></group></group>
+                <field name="description" placeholder="Details for parents and staff"/>
+            </sheet></form>
+        </field>
+    </record>
+
+    <record id="action_school_event" model="ir.actions.act_window">
+        <field name="name">School Calendar</field>
+        <field name="res_model">school.event</field>
+        <field name="view_mode">calendar,tree,form</field>
+    </record>
+</odoo>

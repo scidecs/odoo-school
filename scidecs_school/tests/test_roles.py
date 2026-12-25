@@ -4,6 +4,7 @@ from odoo.fields import Command
 from odoo.tests import Form, tagged
 from odoo.tools import mute_logger
 
+from ..models.compat import ODOO_MAJOR
 from .common import SchoolCommon
 
 
@@ -160,8 +161,11 @@ class TestSchoolRoles(SchoolCommon):
                 views = [view for view in action.views if view[1] != "activity"]
                 model.get_views(views)
                 if not model._transient:
+                    form_fields = model.get_views([(False, "form")])["models"][model._name]
+                    if ODOO_MAJOR >= 18:
+                        form_fields = form_fields["fields"]
                     for record in model.search([], limit=1):
-                        record.web_read({name: {} for name, info in model.get_views([(False, "form")])["models"][model._name]["fields"].items()
+                        record.web_read({name: {} for name, info in form_fields.items()
                                          if info["type"] not in ("one2many", "many2many", "binary")} if action.res_model != "account.move" else {"name": {}})
                 opened += 1
             self.assertGreater(opened, 5, user.login)

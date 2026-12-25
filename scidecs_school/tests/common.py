@@ -54,7 +54,7 @@ class SchoolCommon(AccountTestInvoicingCommon):
 
     @classmethod
     def _portal(cls, login, guardian):
-        return new_test_user(cls.env, login=login, groups="base.group_portal", company_id=cls.company.id,
+        return new_test_user(cls.env, login=login, password=login, groups="base.group_portal", company_id=cls.company.id,
                              company_ids=[Command.set(cls.company.ids)], partner_id=guardian.partner_id.id)
 
     @classmethod

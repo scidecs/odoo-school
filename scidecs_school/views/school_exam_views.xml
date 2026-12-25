@@ -34,7 +34,7 @@
                     </group>
                     <separator string="Papers"/>
                     <button name="action_add_papers" type="object" string="Add all subjects of the class" class="btn-link ps-0" invisible="state != 'draft' or not id" groups="scidecs_school.group_school_office"/>
-                    <field name="paper_ids" readonly="state != 'draft'"><list editable="bottom"><field name="subject_id"/><field name="date"/><field name="time_start" widget="float_time"/><field name="time_end" widget="float_time"/><field name="room_id"/><field name="max_marks"/><field name="pass_marks"/></list></field>
+                    <field name="paper_ids" readonly="state != 'draft'"><list editable="bottom"><field name="subject_id"/><field name="date"/><field name="time_start" widget="float_time" invisible="not date or (not time_start and parent.state != 'draft')"/><field name="time_end" widget="float_time" invisible="not date or (not time_end and parent.state != 'draft')"/><field name="room_id"/><field name="max_marks"/><field name="pass_marks"/></list></field>
                 </sheet>
                 <chatter/>
             </form>

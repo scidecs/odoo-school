@@ -27,35 +27,35 @@
                     </div>
                     <div class="row g-3">
                         <div class="col-6 col-lg-3">
-                            <button name="action_open" type="object" context="{'figure': 'students'}" class="btn btn-light border w-100 text-start p-3">
+                            <button name="action_open" type="object" context="{'figure': 'students'}" class="btn btn-light border w-100 h-100 text-start p-3 d-flex flex-column align-items-start justify-content-between">
                                 <div class="fs-1 fw-bold"><field name="students"/></div>Students enrolled</button>
                         </div>
                         <div class="col-6 col-lg-3" invisible="not is_office">
-                            <button name="action_open" type="object" context="{'figure': 'admissions'}" class="btn btn-light border w-100 text-start p-3">
+                            <button name="action_open" type="object" context="{'figure': 'admissions'}" class="btn btn-light border w-100 h-100 text-start p-3 d-flex flex-column align-items-start justify-content-between">
                                 <div class="fs-1 fw-bold"><field name="admissions"/></div>Open admissions</button>
                         </div>
                         <div class="col-6 col-lg-3">
-                            <button name="action_open" type="object" context="{'figure': 'registers_missing'}" class="btn btn-light border w-100 text-start p-3">
+                            <button name="action_open" type="object" context="{'figure': 'registers_missing'}" class="btn btn-light border w-100 h-100 text-start p-3 d-flex flex-column align-items-start justify-content-between">
                                 <div class="fs-1 fw-bold"><field name="registers_missing"/></div>Sections without attendance today</button>
                         </div>
                         <div class="col-6 col-lg-3">
-                            <button name="action_open" type="object" context="{'figure': 'absent_today'}" class="btn btn-light border w-100 text-start p-3">
+                            <button name="action_open" type="object" context="{'figure': 'absent_today'}" class="btn btn-light border w-100 h-100 text-start p-3 d-flex flex-column align-items-start justify-content-between">
                                 <div class="fs-1 fw-bold"><field name="absent_today"/></div>Absent today</button>
                         </div>
                         <div class="col-6 col-lg-3">
-                            <button name="action_open" type="object" context="{'figure': 'marks_missing'}" class="btn btn-light border w-100 text-start p-3">
+                            <button name="action_open" type="object" context="{'figure': 'marks_missing'}" class="btn btn-light border w-100 h-100 text-start p-3 d-flex flex-column align-items-start justify-content-between">
                                 <div class="fs-1 fw-bold"><field name="marks_missing"/></div>Marks to enter</button>
                         </div>
                         <div class="col-6 col-lg-3" invisible="not is_office" groups="scidecs_school.group_school_library">
-                            <button name="action_open" type="object" context="{'figure': 'books_late'}" class="btn btn-light border w-100 text-start p-3">
+                            <button name="action_open" type="object" context="{'figure': 'books_late'}" class="btn btn-light border w-100 h-100 text-start p-3 d-flex flex-column align-items-start justify-content-between">
                                 <div class="fs-1 fw-bold"><field name="books_late"/></div>Library books late</button>
                         </div>
                         <div class="col-6 col-lg-3" invisible="not is_fees">
-                            <button name="action_open" type="object" context="{'figure': 'fees_due'}" class="btn btn-light border w-100 text-start p-3">
+                            <button name="action_open" type="object" context="{'figure': 'fees_due'}" class="btn btn-light border w-100 h-100 text-start p-3 d-flex flex-column align-items-start justify-content-between">
                                 <div class="fs-2 fw-bold"><field name="fees_due"/></div>Fees unpaid</button>
                         </div>
                         <div class="col-6 col-lg-3" invisible="not is_fees">
-                            <button name="action_open" type="object" context="{'figure': 'fees_overdue'}" class="btn btn-light border w-100 text-start p-3">
+                            <button name="action_open" type="object" context="{'figure': 'fees_overdue'}" class="btn btn-light border w-100 h-100 text-start p-3 d-flex flex-column align-items-start justify-content-between">
                                 <div class="fs-2 fw-bold"><field name="fees_overdue"/></div>Of this overdue</button>
                         </div>
                     </div>

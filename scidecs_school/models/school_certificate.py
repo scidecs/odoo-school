@@ -26,7 +26,7 @@ class SchoolCertificate(models.Model):
     has_dues = fields.Boolean(compute="_compute_dues", compute_sudo=True)
     accept_dues = fields.Boolean(string="Issue in spite of open dues", tracking=True, help="Only the school manager can tick this.")
     currency_id = fields.Many2one(related="company_id.currency_id")
-    state = fields.Selection([("draft", "Requested"), ("approved", "Approved"), ("issued", "Issued"), ("cancelled", "Cancelled")],
+    state = fields.Selection([("draft", "Requested"), ("approved", "Approved"), ("issued", "Issued"), ("cancelled", "Cancelled")], string="Status",
                              default="draft", required=True, tracking=True, copy=False)
 
     @api.depends("student_id")

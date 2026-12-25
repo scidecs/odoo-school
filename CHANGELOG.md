@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.0.1 (December 2026)
+
+Clearer screens and a tidier report card. No change to your data.
+
+- Column headings that were cut off are now shorter: *On portal* for guardians and *Staff* on book loans
+- The medical alert lines up with the other fields on students and admissions
+- Labels use the same capitals everywhere, and *State* is now called *Status*
+- All number cards on the overview have the same height
+- Submitted attendance registers show each status in its own colour
+- Exam papers show no start and end time until they have a date
+- The report card says *Section* instead of repeating *Class*, and its text no longer touches the table border
+- Shorter labels when moving a section to the next year
+- New store page with a picture of every area
+
 ## 1.0.0 (December 2026)
 
 First release for Odoo 17, 18, 19 and 20.

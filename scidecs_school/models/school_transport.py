@@ -80,7 +80,7 @@ class SchoolBusPass(models.Model):
     direction = fields.Selection([("both", "Both ways"), ("pickup", "Morning only"), ("drop", "Afternoon only")], default="both", required=True)
     date_start = fields.Date(string="From", required=True, default=fields.Date.context_today)
     date_end = fields.Date(string="Until", readonly=True, copy=False)
-    state = fields.Selection([("active", "Active"), ("ended", "Ended")], default="active", required=True, copy=False)
+    state = fields.Selection([("active", "Active"), ("ended", "Ended")], string="Status", default="active", required=True, copy=False)
     # Readable by parents, who cannot open routes, vehicles or employees.
     route_name = fields.Char(related="route_id.name", string="Route name")
     stop_name = fields.Char(related="stop_id.name", string="Stop name")

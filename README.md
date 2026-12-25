@@ -40,7 +40,7 @@ Each Odoo company is a separate school: record rules keep their students, fees a
 
 ## Children's data
 
-- A guardian reaches a child only through the link on the student's record. Untick *May see this child* and the access ends
+- A guardian reaches a child only through the link on the student's record. Untick *On portal* and the access ends
   at once, for the pages and for the records behind them.
 - Medical alerts and blood groups are for the child's teachers and the office. Office notes and documents are for the office only.
 - The app has no fields for national identity numbers such as Aadhaar. Do not type them into other fields.

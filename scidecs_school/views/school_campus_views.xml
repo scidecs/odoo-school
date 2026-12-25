@@ -37,7 +37,7 @@
         <field name="name">school.book.loan.list</field>
         <field name="model">school.book.loan</field>
         <field name="arch" type="xml">
-            <list decoration-danger="state == 'issued' and days_late &gt; 0"><field name="company_id" column_invisible="True"/><field name="currency_id" column_invisible="True"/><field name="copy_id"/><field name="student_id"/><field name="employee_id" optional="show"/><field name="date_issue"/><field name="date_due"/><field name="date_return" optional="show"/><field name="days_late"/><field name="fine"/><field name="state" widget="badge" decoration-success="state == 'returned'"/><button name="action_return" type="object" string="Return" icon="fa-check" invisible="state != 'issued'"/></list>
+            <list decoration-danger="state == 'issued' and days_late &gt; 0"><field name="company_id" column_invisible="True"/><field name="currency_id" column_invisible="True"/><field name="copy_id"/><field name="student_id"/><field name="employee_id" string="Staff" optional="show"/><field name="date_issue"/><field name="date_due"/><field name="date_return" optional="show"/><field name="days_late"/><field name="fine"/><field name="state" widget="badge" decoration-success="state == 'returned'"/><button name="action_return" type="object" string="Return" icon="fa-check" invisible="state != 'issued'"/></list>
         </field>
     </record>
 

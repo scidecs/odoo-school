@@ -100,20 +100,20 @@ class SchoolStudent(models.Model):
                                help="Left empty, the next number is used.")
     roll_no = fields.Char(string="Roll no.", copy=False)
     gender = fields.Selection(GENDERS)
-    date_of_birth = fields.Date()
-    admission_date = fields.Date(default=fields.Date.context_today)
+    date_of_birth = fields.Date(string="Date of birth")
+    admission_date = fields.Date(string="Admission date", default=fields.Date.context_today)
     section_id = fields.Many2one("school.section", string="Section", index=True, tracking=True, check_company=True,
                                  ondelete="restrict")
     grade_id = fields.Many2one(related="section_id.grade_id", string="Class", store=True, index=True)
     year_id = fields.Many2one(related="section_id.year_id", string="School year", store=True, index=True)
     section_name = fields.Char(related="section_id.display_name", string="Class and section")
     class_teacher_name = fields.Char(related="section_id.class_teacher_id.name", string="Class teacher")
-    state = fields.Selection([("active", "Enrolled"), ("left", "Left"), ("graduated", "Completed school")],
+    state = fields.Selection([("active", "Enrolled"), ("left", "Left"), ("graduated", "Completed school")], string="Status",
                              default="active", required=True, tracking=True, copy=False)
     active = fields.Boolean(default=True)
 
-    previous_school = fields.Char(groups=STAFF)
-    blood_group = fields.Selection([(g, g) for g in ("A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-")], groups=TEACHER)
+    previous_school = fields.Char(string="Previous school", groups=STAFF)
+    blood_group = fields.Selection([(g, g) for g in ("A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-")], string="Blood group", groups=TEACHER)
     medical_alert = fields.Text(string="Medical alert", groups=TEACHER,
                                 help="Allergies and what to do in an emergency. Visible to the student's teachers.")
     note = fields.Text(string="Office notes", groups=OFFICE, help="Visible to the school office only.")
@@ -273,7 +273,7 @@ class SchoolDocument(models.Model):
     description = fields.Char()
     file = fields.Binary(attachment=True)
     filename = fields.Char()
-    state = fields.Selection([("missing", "To collect"), ("received", "Received"), ("verified", "Checked")],
+    state = fields.Selection([("missing", "To collect"), ("received", "Received"), ("verified", "Checked")], string="Status",
                              default="missing", required=True)
     student_id = fields.Many2one("school.student", string="Student", ondelete="cascade", index=True)
     admission_id = fields.Many2one("school.admission", string="Application", ondelete="cascade", index=True)

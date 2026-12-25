@@ -11,9 +11,9 @@ class SchoolPromotion(models.TransientModel):
 
     section_id = fields.Many2one("school.section", string="From section", required=True, check_company=True)
     year_id = fields.Many2one("school.year", string="To school year", required=True, check_company=True)
-    target_section_id = fields.Many2one("school.section", string="Promoted students go to", check_company=True,
+    target_section_id = fields.Many2one("school.section", string="Promoted go to", check_company=True,
                                         domain="[('year_id', '=', year_id)]")
-    repeat_section_id = fields.Many2one("school.section", string="Repeating students go to", check_company=True,
+    repeat_section_id = fields.Many2one("school.section", string="Repeating go to", check_company=True,
                                         domain="[('year_id', '=', year_id)]")
     line_ids = fields.One2many("school.promotion.line", "wizard_id", string="Students")
 

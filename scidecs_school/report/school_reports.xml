@@ -36,17 +36,17 @@
                 <h2 class="text-center">Report card</h2>
                 <h5 class="text-center"><span t-field="card.exam_name"/>, <span t-field="card.year_name"/></h5>
                 <table class="table table-borderless table-sm mt-3">
-                    <tr><td><b>Student</b> <span t-field="card.student_name"/></td><td><b>Class</b> <span t-field="card.section_name"/></td></tr>
+                    <tr><td><b>Student</b> <span t-field="card.student_name"/></td><td><b>Section</b> <span t-field="card.section_name"/></td></tr>
                     <tr><td><b>Admission no.</b> <span t-field="card.student_id.admission_no"/></td><td><b>Roll no.</b> <span t-field="card.student_id.roll_no"/></td></tr>
                 </table>
                 <table class="table table-sm table-bordered">
-                    <thead><tr><th>Subject</th><th class="text-end">Marks</th><th class="text-end">Maximum</th><th class="text-center">Grade</th><th>Remark</th></tr></thead>
+                    <thead><tr><th class="ps-2">Subject</th><th class="text-end">Marks</th><th class="text-end">Maximum</th><th class="text-center">Grade</th><th>Remark</th></tr></thead>
                     <tbody><tr t-foreach="card._marks()" t-as="mark">
-                        <td><span t-field="mark.subject_name"/></td>
+                        <td class="ps-2"><span t-field="mark.subject_name"/></td>
                         <td class="text-end"><t t-if="mark.status == 'present'"><span t-out="'%g' % mark.marks"/><t t-if="not mark.passed"> *</t></t><t t-else=""><span t-field="mark.status"/></t></td>
                         <td class="text-end"><t t-if="mark.status != 'exempt'" t-out="'%g' % mark.max_marks"/></td>
                         <td class="text-center"><span t-field="mark.grade"/></td><td><span t-field="mark.remark"/></td></tr></tbody>
-                    <tfoot><tr><th>Total</th><th class="text-end" t-out="'%g' % card.total"/><th class="text-end" t-out="'%g' % card.maximum"/><th class="text-center"><span t-field="card.grade"/></th><th><span t-out="'%.2f' % card.percentage"/> %</th></tr></tfoot>
+                    <tfoot><tr><th class="ps-2">Total</th><th class="text-end" t-out="'%g' % card.total"/><th class="text-end" t-out="'%g' % card.maximum"/><th class="text-center"><span t-field="card.grade"/></th><th><span t-out="'%.2f' % card.percentage"/> %</th></tr></tfoot>
                 </table>
                 <p><b>Result:</b> <span t-field="card.result"/>
                     <t t-if="card.show_rank"> &#160; <b>Rank in section:</b> <span t-field="card.rank"/></t>

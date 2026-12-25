@@ -43,7 +43,7 @@ class SchoolBookCopy(models.Model):
     company_id = fields.Many2one(related="book_id.company_id", store=True, index=True)
     loan_ids = fields.One2many("school.book.loan", "copy_id", string="Loans")
     is_lost = fields.Boolean(string="Lost or withdrawn")
-    state = fields.Selection([("free", "Available"), ("out", "On loan"), ("lost", "Lost or withdrawn")], compute="_compute_state", store=True)
+    state = fields.Selection([("free", "Available"), ("out", "On loan"), ("lost", "Lost or withdrawn")], string="Status", compute="_compute_state", store=True)
 
     sql_constraints(locals(), ("uniq", "unique(name, company_id)", "This accession number is already used."))
 
@@ -74,11 +74,11 @@ class SchoolBookLoan(models.Model):
     date_due = fields.Date(string="Return by", required=True, default=lambda self: fields.Date.context_today(self) + timedelta(
         days=self.env.company.school_loan_days))
     date_return = fields.Date(string="Returned on", readonly=True, copy=False)
-    state = fields.Selection([("issued", "On loan"), ("returned", "Returned"), ("lost", "Lost")], default="issued", required=True, copy=False)
-    days_late = fields.Integer(compute="_compute_late")
+    state = fields.Selection([("issued", "On loan"), ("returned", "Returned"), ("lost", "Lost")], string="Status", default="issued", required=True, copy=False)
+    days_late = fields.Integer(string="Days late", compute="_compute_late")
     fine = fields.Monetary(compute="_compute_late")
     currency_id = fields.Many2one(related="company_id.currency_id")
-    fine_state = fields.Selection([("open", "To settle"), ("charged", "Invoiced"), ("waived", "Waived")], default="open", copy=False, readonly=True)
+    fine_state = fields.Selection([("open", "To settle"), ("charged", "Invoiced"), ("waived", "Waived")], string="Fine status", default="open", copy=False, readonly=True)
 
     @api.depends("copy_id", "student_id", "employee_id")
     def _compute_display_name(self):

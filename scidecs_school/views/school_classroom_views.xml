@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_school_attendance_list" model="ir.ui.view">
+        <field name="name">school.attendance.list</field>
+        <field name="model">school.attendance</field>
+        <field name="arch" type="xml">
+            <list decoration-warning="state == 'draft'"><field name="date"/><field name="section_id"/><field name="total" sum="Students"/><field name="absent" sum="Absent"/><field name="rate" string="%" avg="Average"/><field name="state" widget="badge" decoration-success="state == 'done'"/><field name="company_id" groups="base.group_multi_company" optional="hide"/></list>
+        </field>
+    </record>
+
+    <record id="view_school_attendance_form" model="ir.ui.view">
+        <field name="name">school.attendance.form</field>
+        <field name="model">school.attendance</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_submit" type="object" string="Submit" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_notify_absent" type="object" string="Write to absent students' guardians" class="btn-primary" invisible="state != 'done' or absent == 0" confirm="Email the guardians of the absent students now?"/>
+                    <button name="action_reopen" type="object" string="Reopen" invisible="state != 'done'" groups="scidecs_school.group_school_office"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet><field name="company_id" invisible="1"/>
+                    <group>
+                        <group><field name="section_id" options="{'no_create': True, 'no_open': True}" readonly="state == 'done'"/><field name="date" readonly="state == 'done'"/></group>
+                        <group><field name="total"/><field name="absent"/><field name="rate"/><field name="company_id" groups="base.group_multi_company"/></group>
+                    </group>
+                    <p class="text-muted" invisible="state == 'done'">Everyone starts as present. Change only those who are not.</p>
+                    <field name="line_ids" readonly="state == 'done'">
+                        <list editable="bottom" create="0" default_order="id" limit="100" decoration-danger="status == 'absent'" decoration-warning="status in ('late', 'half')" decoration-muted="status == 'leave'">
+                            <field name="roll_no"/><field name="student_id" readonly="1" force_save="1" options="{'no_open': True}"/>
+                            <field name="status" widget="selection_badge" options="{'horizontal': true}"/><field name="remark"/><field name="notified" optional="show"/>
+                        </list>
+                    </field>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_school_attendance_search" model="ir.ui.view">
+        <field name="name">school.attendance.search</field>
+        <field name="model">school.attendance</field>
+        <field name="arch" type="xml">
+            <search><field name="section_id"/><field name="date"/>
+                <filter name="draft" string="Not submitted" domain="[('state', '=', 'draft')]"/>
+                <filter name="date" date="date"/>
+                <group><filter name="group_section" string="Section" context="{'group_by': 'section_id'}"/><filter name="group_date" string="Day" context="{'group_by': 'date:day'}"/></group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_school_attendance" model="ir.actions.act_window">
+        <field name="name">Attendance</field>
+        <field name="res_model">school.attendance</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Take today's attendance</p><p>Choose a section: the students are listed as present, and you mark who is not.</p></field>
+    </record>
+
+    <record id="view_school_attendance_line_list" model="ir.ui.view">
+        <field name="name">school.attendance.line.list</field>
+        <field name="model">school.attendance.line</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0" decoration-danger="status == 'absent'"><field name="date"/><field name="section_id"/><field name="student_id"/><field name="status" widget="badge" decoration-success="status == 'present'" decoration-danger="status == 'absent'" decoration-warning="status in ('late', 'half')"/><field name="remark"/></list>
+        </field>
+    </record>
+
+    <record id="view_school_attendance_line_pivot" model="ir.ui.view">
+        <field name="name">school.attendance.line.pivot</field>
+        <field name="model">school.attendance.line</field>
+        <field name="arch" type="xml">
+            <pivot><field name="section_id" type="row"/><field name="date" interval="month" type="col"/></pivot>
+        </field>
+    </record>
+
+    <record id="view_school_attendance_line_search" model="ir.ui.view">
+        <field name="name">school.attendance.line.search</field>
+        <field name="model">school.attendance.line</field>
+        <field name="arch" type="xml">
+            <search><field name="student_id"/><field name="section_id"/>
+                <filter name="submitted" string="Submitted registers" domain="[('state', '=', 'done')]"/>
+                <filter name="absent" string="Absent" domain="[('status', '=', 'absent')]"/><separator/><filter name="date" date="date"/>
+                <group><filter name="group_status" string="Status" context="{'group_by': 'status'}"/><filter name="group_student" string="Student" context="{'group_by': 'student_id'}"/><filter name="group_section" string="Section" context="{'group_by': 'section_id'}"/></group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_school_attendance_line" model="ir.actions.act_window">
+        <field name="name">Attendance Analysis</field>
+        <field name="res_model">school.attendance.line</field>
+        <field name="view_mode">pivot,list</field>
+        <field name="context">{'search_default_submitted': 1, 'search_default_group_status': 1}</field>
+    </record>
+
+    <record id="view_school_slot_kanban" model="ir.ui.view">
+        <field name="name">school.slot.kanban</field>
+        <field name="model">school.slot</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="day" records_draggable="0" group_create="0">
+                <templates><t t-name="card">
+                    <div class="d-flex gap-1 text-muted small"><field name="time_start" widget="float_time"/><span>-</span><field name="time_end" widget="float_time"/></div>
+                    <field name="subject_id" class="fw-bold"/><field name="section_id" class="text-muted small"/>
+                    <div class="small"><field name="teacher_name"/> <span t-if="record.room_name.raw_value">· <field name="room_name"/></span></div>
+                </t></templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_school_slot_list" model="ir.ui.view">
+        <field name="name">school.slot.list</field>
+        <field name="model">school.slot</field>
+        <field name="arch" type="xml">
+            <list editable="bottom"><field name="company_id" column_invisible="True"/><field name="section_id" options="{'no_create': True}"/><field name="day"/><field name="period_id" options="{'no_create': True}"/><field name="subject_id"/><field name="teacher_id"/><field name="room_id"/></list>
+        </field>
+    </record>
+
+    <record id="view_school_slot_form" model="ir.ui.view">
+        <field name="name">school.slot.form</field>
+        <field name="model">school.slot</field>
+        <field name="arch" type="xml">
+            <form><sheet><field name="company_id" invisible="1"/><group>
+                <group><field name="section_id" options="{'no_create': True}"/><field name="day"/><field name="period_id" options="{'no_create': True}"/></group>
+                <group><field name="subject_id"/><field name="teacher_id"/><field name="room_id"/></group>
+            </group></sheet></form>
+        </field>
+    </record>
+
+    <record id="view_school_slot_search" model="ir.ui.view">
+        <field name="name">school.slot.search</field>
+        <field name="model">school.slot</field>
+        <field name="arch" type="xml">
+            <search><field name="section_id"/><field name="teacher_id"/><field name="room_id"/><field name="subject_id"/>
+                <filter name="mine" string="My lessons" domain="[('teacher_id.user_id', '=', uid)]"/>
+                <filter name="current" string="This year" domain="[('year_id.is_current', '=', True)]"/>
+                <group><filter name="group_day" string="Day" context="{'group_by': 'day'}"/><filter name="group_section" string="Section" context="{'group_by': 'section_id'}"/><filter name="group_teacher" string="Teacher" context="{'group_by': 'teacher_id'}"/></group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_school_slot" model="ir.actions.act_window">
+        <field name="name">Timetable</field>
+        <field name="res_model">school.slot</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="context">{'search_default_current': 1}</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Add the first lesson</p><p>A teacher, a room or a section cannot be in two lessons at once: Odoo stops you when they clash.</p></field>
+    </record>
+</odoo>

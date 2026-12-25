@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="seq_student" model="ir.sequence">
+        <field name="name">School: admission number</field>
+        <field name="code">school.student</field>
+        <field name="prefix">S</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="seq_admission" model="ir.sequence">
+        <field name="name">School: application number</field>
+        <field name="code">school.admission</field>
+        <field name="prefix">APP/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="seq_certificate" model="ir.sequence">
+        <field name="name">School: transfer certificate number</field>
+        <field name="code">school.certificate</field>
+        <field name="prefix">TC/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

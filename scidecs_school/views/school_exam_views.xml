@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_school_exam_list" model="ir.ui.view">
+        <field name="name">school.exam.list</field>
+        <field name="model">school.exam</field>
+        <field name="arch" type="xml">
+            <list><field name="name"/><field name="grade_id"/><field name="year_id"/><field name="term_id" optional="show"/><field name="date_start"/><field name="date_end"/><field name="pending_count"/><field name="state" widget="badge" decoration-success="state == 'published'" decoration-info="state == 'marks'"/><field name="company_id" groups="base.group_multi_company" optional="hide"/></list>
+        </field>
+    </record>
+
+    <record id="view_school_exam_form" model="ir.ui.view">
+        <field name="name">school.exam.form</field>
+        <field name="model">school.exam</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_open_marks_entry" type="object" string="Open marks entry" class="btn-primary" invisible="state != 'draft' or not id" groups="scidecs_school.group_school_office"/>
+                    <button name="action_make_cards" type="object" string="Make report cards" class="btn-primary" invisible="state != 'marks'" groups="scidecs_school.group_school_office"/>
+                    <button name="action_publish" type="object" string="Publish" invisible="state != 'marks'" groups="scidecs_school.group_school_manager" confirm="Lock the marks and show the report cards to parents?"/>
+                    <button name="action_open_marks_entry" type="object" string="Add new students" invisible="state != 'marks'" groups="scidecs_school.group_school_office"/>
+                    <button name="action_unpublish" type="object" string="Take back" invisible="state != 'published'" groups="scidecs_school.group_school_manager" confirm="Hide the report cards from parents and open the marks again?"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet><field name="company_id" invisible="1"/>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_marks" type="object" class="oe_stat_button" icon="fa-pencil-square-o" invisible="state == 'draft'">
+                            <div class="o_stat_info"><span class="o_stat_value"><field name="pending_count"/> of <field name="mark_count"/></span><span class="o_stat_text">Marks missing</span></div></button>
+                        <button name="action_view_cards" type="object" class="oe_stat_button" icon="fa-file-text-o" string="Report cards" invisible="state == 'draft'"/>
+                    </div>
+                    <div class="oe_title"><h1><field name="name" placeholder="For example Mid-term exam"/></h1></div>
+                    <group>
+                        <group><field name="grade_id" readonly="state != 'draft'" options="{'no_create': True}"/><field name="section_ids" widget="many2many_tags" readonly="state == 'published'" options="{'no_create': True}"/><field name="year_id" readonly="state != 'draft'"/><field name="term_id" readonly="state == 'published'"/></group>
+                        <group><field name="date_start"/><field name="date_end"/><field name="scale_id" readonly="state == 'published'"/><field name="show_rank"/><field name="company_id" groups="base.group_multi_company"/></group>
+                    </group>
+                    <separator string="Papers"/>
+                    <button name="action_add_papers" type="object" string="Add all subjects of the class" class="btn-link ps-0" invisible="state != 'draft' or not id" groups="scidecs_school.group_school_office"/>
+                    <field name="paper_ids" readonly="state != 'draft'"><list editable="bottom"><field name="subject_id"/><field name="date"/><field name="time_start" widget="float_time"/><field name="time_end" widget="float_time"/><field name="room_id"/><field name="max_marks"/><field name="pass_marks"/></list></field>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_school_exam" model="ir.actions.act_window">
+        <field name="name">Exams</field>
+        <field name="res_model">school.exam</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Plan an exam</p><p>Add the papers, let teachers enter marks, then publish the report cards to parents.</p></field>
+    </record>
+
+    <record id="view_school_mark_list" model="ir.ui.view">
+        <field name="name">school.mark.list</field>
+        <field name="model">school.mark</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" create="0" delete="0" expand="1" default_order="student_name" limit="200" decoration-danger="status == 'absent' or (status == 'present' and not passed)" decoration-muted="status == 'pending'">
+                <field name="exam_state" column_invisible="True"/><field name="passed" column_invisible="True"/><field name="exam_id" optional="hide" readonly="1"/><field name="section_id" optional="hide" readonly="1"/><field name="subject_id" readonly="1"/>
+                <field name="roll_no"/><field name="student_id" readonly="1" options="{'no_open': True}"/>
+                <field name="marks" readonly="exam_state != 'marks'"/><field name="max_marks"/><field name="status" readonly="exam_state != 'marks'"/>
+                <field name="percentage" optional="hide"/><field name="grade"/><field name="remark" readonly="exam_state != 'marks'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_school_mark_pivot" model="ir.ui.view">
+        <field name="name">school.mark.pivot</field>
+        <field name="model">school.mark</field>
+        <field name="arch" type="xml">
+            <pivot><field name="section_id" type="row"/><field name="subject_id" type="col"/><field name="percentage" type="measure"/></pivot>
+        </field>
+    </record>
+
+    <record id="view_school_mark_search" model="ir.ui.view">
+        <field name="name">school.mark.search</field>
+        <field name="model">school.mark</field>
+        <field name="arch" type="xml">
+            <search><field name="student_id"/><field name="exam_id"/><field name="subject_id"/><field name="section_id"/>
+                <filter name="mine" string="My subjects" domain="[('teacher_user_id', '=', uid)]"/><filter name="pending" string="To enter" domain="[('status', '=', 'pending')]"/><filter name="open" string="Open exams" domain="[('exam_state', '=', 'marks')]"/>
+                <group><filter name="group_exam" string="Exam" context="{'group_by': 'exam_id'}"/><filter name="group_section" string="Section" context="{'group_by': 'section_id'}"/><filter name="group_subject" string="Subject" context="{'group_by': 'subject_id'}"/></group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_school_mark" model="ir.actions.act_window">
+        <field name="name">Marks Entry</field>
+        <field name="res_model">school.mark</field>
+        <field name="view_mode">list,pivot</field>
+        <field name="context">{'search_default_open': 1, 'search_default_group_exam': 1, 'search_default_group_section': 1, 'search_default_group_subject': 1}</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No marks to enter</p><p>Marks appear here once the school office opens an exam for marks entry.</p></field>
+    </record>
+
+    <record id="view_school_report_card_list" model="ir.ui.view">
+        <field name="name">school.report.card.list</field>
+        <field name="model">school.report.card</field>
+        <field name="arch" type="xml">
+            <list create="0" decoration-danger="result == 'fail'"><field name="exam_id"/><field name="section_id"/><field name="student_id"/><field name="total"/><field name="maximum"/><field name="percentage"/><field name="grade"/><field name="rank" optional="show"/><field name="attendance_rate" optional="show"/><field name="result" widget="badge" decoration-success="result == 'pass'" decoration-danger="result == 'fail'"/></list>
+        </field>
+    </record>
+
+    <record id="view_school_report_card_form" model="ir.ui.view">
+        <field name="name">school.report.card.form</field>
+        <field name="model">school.report.card</field>
+        <field name="arch" type="xml">
+            <form create="0"><header><button name="%(report_card)d" type="action" string="Print" class="btn-primary"/><field name="exam_state" widget="statusbar"/></header><sheet>
+                <div class="oe_title"><h1><field name="student_id"/></h1></div>
+                <group><group><field name="exam_id"/><field name="section_id"/><field name="attendance_rate"/><field name="attendance_days"/></group>
+                <group><field name="total"/><field name="maximum"/><field name="percentage"/><field name="grade"/><field name="rank"/><field name="result"/></group></group>
+                <group><field name="teacher_remark" readonly="exam_state == 'published'"/><field name="head_remark" readonly="exam_state == 'published'"/></group>
+            </sheet></form>
+        </field>
+    </record>
+
+    <record id="view_school_report_card_search" model="ir.ui.view">
+        <field name="name">school.report.card.search</field>
+        <field name="model">school.report.card</field>
+        <field name="arch" type="xml">
+            <search><field name="student_id"/><field name="exam_id"/><field name="section_id"/><filter name="fail" string="Below pass mark" domain="[('result', '=', 'fail')]"/>
+                <group><filter name="group_exam" string="Exam" context="{'group_by': 'exam_id'}"/><filter name="group_section" string="Section" context="{'group_by': 'section_id'}"/></group></search>
+        </field>
+    </record>
+
+    <record id="action_school_report_card" model="ir.actions.act_window">
+        <field name="name">Report Cards</field>
+        <field name="res_model">school.report.card</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_group_exam': 1}</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No report cards yet</p><p>Open an exam and press Make report cards.</p></field>
+    </record>
+
+    <record id="view_school_grade_scale_form" model="ir.ui.view">
+        <field name="name">school.grade.scale.form</field>
+        <field name="model">school.grade.scale</field>
+        <field name="arch" type="xml">
+            <form><sheet><field name="company_id" invisible="1"/><group><field name="name"/><field name="company_id" groups="base.group_multi_company"/></group><field name="line_ids"><list editable="bottom"><field name="name"/><field name="min_percent"/><field name="description"/></list></field></sheet></form>
+        </field>
+    </record>
+
+    <record id="action_school_grade_scale" model="ir.actions.act_window">
+        <field name="name">Grading Scales</field>
+        <field name="res_model">school.grade.scale</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

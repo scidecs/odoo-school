@@ -1,0 +1,352 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_school_student_list" model="ir.ui.view">
+        <field name="name">school.student.list</field>
+        <field name="model">school.student</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state != 'active'">
+                <field name="admission_no"/>
+                <field name="name"/>
+                <field name="section_id"/>
+                <field name="roll_no"/>
+                <field name="gender" optional="show"/>
+                <field name="date_of_birth" optional="hide"/>
+                <field name="class_teacher_name" optional="hide"/>
+                <field name="attendance_rate" optional="hide"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="fees_due" optional="hide"/>
+                <field name="state" widget="badge" decoration-success="state == 'active'"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_school_student_kanban" model="ir.ui.view">
+        <field name="name">school.student.kanban</field>
+        <field name="model">school.student</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <templates>
+                    <t t-name="card" class="flex-row">
+                        <aside class="o_kanban_aside_full">
+                            <field name="image_128" widget="image" options="{'img_class': 'object-fit-cover'}" alt="Photo"/>
+                        </aside>
+                        <main class="ps-2">
+                            <field name="name" class="fw-bold fs-5"/>
+                            <field name="section_id" class="text-muted"/>
+                            <div><field name="admission_no"/> <span t-if="record.roll_no.raw_value">· Roll <field name="roll_no"/></span></div>
+                        </main>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="view_school_student_form" model="ir.ui.view">
+        <field name="name">school.student.form</field>
+        <field name="model">school.student</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_charge" type="object" string="Charge a fee" groups="scidecs_school.group_school_fees" invisible="not id"/>
+                    <button name="%(action_school_certificate_new)d" type="action" string="Transfer certificate" invisible="state != 'active' or not id"
+                            groups="scidecs_school.group_school_office" context="{'default_student_id': id}"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_attendance" type="object" class="oe_stat_button" icon="fa-calendar-check-o"
+                                groups="scidecs_school.group_school_teacher">
+                            <div class="o_stat_info"><span class="o_stat_value"><field name="attendance_rate" class="oe_inline"/> %</span>
+                                <span class="o_stat_text">Attendance</span></div>
+                        </button>
+                        <button name="action_open_cards" type="object" class="oe_stat_button" icon="fa-file-text-o" string="Report cards"
+                                groups="scidecs_school.group_school_teacher"/>
+                        <button name="action_open_invoices" type="object" class="oe_stat_button" icon="fa-money" groups="scidecs_school.group_school_fees">
+                            <div class="o_stat_info"><span class="o_stat_value"><field name="fees_due"/></span>
+                                <span class="o_stat_text">Fees due</span></div>
+                        </button>
+                    </div>
+                    <field name="active" invisible="1"/>
+                    <field name="currency_id" invisible="1"/>
+                    <field name="company_id" invisible="1"/>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="image_1920" widget="image" class="oe_avatar" options="{'preview_image': 'image_128'}"/>
+                    <div class="oe_title"><h1><field name="name" placeholder="Student's full name"/></h1></div>
+                    <group>
+                        <group string="School">
+                            <field name="admission_no" placeholder="Next number"/>
+                            <field name="section_id" options="{'no_create': True}"/>
+                            <field name="roll_no"/>
+                            <field name="class_teacher_name"/>
+                            <field name="admission_date"/>
+                        </group>
+                        <group string="Personal">
+                            <field name="gender"/>
+                            <field name="date_of_birth"/>
+                            <field name="blood_group"/>
+                            <field name="previous_school"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <group><field name="medical_alert" placeholder="Allergies, medicines and what to do in an emergency"/></group>
+                    <notebook>
+                        <page string="Parents and guardians" name="guardians">
+                            <field name="guardian_link_ids">
+                                <list editable="bottom">
+                                    <field name="guardian_id" context="{'default_company_id': parent.company_id}"/>
+                                    <field name="relation"/>
+                                    <field name="phone" widget="phone"/>
+                                    <field name="email" widget="email"/>
+                                    <field name="is_primary"/>
+                                    <field name="portal_access"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Class history" name="history">
+                            <field name="enrolment_ids" readonly="1">
+                                <list><field name="year_id"/><field name="section_id"/><field name="roll_no"/><field name="result" widget="badge"/></list>
+                            </field>
+                        </page>
+                        <page string="Documents" name="documents" groups="scidecs_school.group_school_office">
+                            <p class="text-muted">Keep only what the school needs. Do not store national identity numbers or cards such as Aadhaar here.</p>
+                            <field name="document_ids">
+                                <list editable="bottom">
+                                    <field name="name"/><field name="description"/><field name="filename" column_invisible="True"/>
+                                    <field name="file" filename="filename"/><field name="state"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Office notes" name="notes" groups="scidecs_school.group_school_office"><field name="note"/></page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_school_student_search" model="ir.ui.view">
+        <field name="name">school.student.search</field>
+        <field name="model">school.student</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" filter_domain="['|', ('name', 'ilike', self), ('admission_no', 'ilike', self)]"/>
+                <field name="section_id"/>
+                <field name="grade_id"/>
+                <field name="guardian_link_ids" string="Guardian" filter_domain="[('guardian_link_ids.guardian_id.partner_id.name', 'ilike', self)]"/>
+                <filter name="enrolled" string="Enrolled" domain="[('state', '=', 'active')]"/>
+                <filter name="gone" string="Left or completed" domain="[('state', '!=', 'active')]"/>
+                <filter name="unplaced" string="Without a section" domain="[('section_id', '=', False), ('state', '=', 'active')]"/>
+                <separator/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_grade" string="Class" context="{'group_by': 'grade_id'}"/>
+                    <filter name="group_section" string="Section" context="{'group_by': 'section_id'}"/>
+                    <filter name="group_year" string="School year" context="{'group_by': 'year_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_school_guardian_list" model="ir.ui.view">
+        <field name="name">school.guardian.list</field>
+        <field name="model">school.guardian</field>
+        <field name="arch" type="xml">
+            <list>
+                <header><button name="action_portal_access" type="object" string="Invite to portal" groups="scidecs_school.group_school_office"/></header>
+                <field name="name"/><field name="child_names"/><field name="phone"/><field name="email"/><field name="has_portal_user"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_school_guardian_form" model="ir.ui.view">
+        <field name="name">school.guardian.form</field>
+        <field name="model">school.guardian</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_portal_access" type="object" string="Portal access" class="btn-primary" invisible="not id"
+                            groups="scidecs_school.group_school_office"/>
+                </header>
+                <sheet><field name="company_id" invisible="1"/>
+                    <field name="partner_id" invisible="1" required="0"/>
+                    <div class="oe_title"><h1><field name="name" required="1" placeholder="Guardian's full name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="phone" widget="phone"/>
+                            <field name="email" widget="email"/>
+                            <field name="occupation"/>
+                            <field name="has_portal_user"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group>
+                            <field name="street"/><field name="street2"/><field name="city"/>
+                            <field name="state_id"/><field name="zip"/><field name="country_id"/>
+                        </group>
+                    </group>
+                    <separator string="Children"/>
+                    <field name="link_ids" readonly="1">
+                        <list><field name="student_id"/><field name="relation"/><field name="is_primary"/><field name="portal_access"/></list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_school_guardian_search" model="ir.ui.view">
+        <field name="name">school.guardian.search</field>
+        <field name="model">school.guardian</field>
+        <field name="arch" type="xml">
+            <search><field name="name"/><field name="phone"/><field name="email"/><field name="link_ids" string="Child" filter_domain="[('link_ids.student_id.name', 'ilike', self)]"/></search>
+        </field>
+    </record>
+
+    <record id="action_school_student" model="ir.actions.act_window">
+        <field name="name">Students</field>
+        <field name="res_model">school.student</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="context">{'search_default_enrolled': 1}</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Add your first student</p>
+            <p>Enrol from an admission to fill everything in at once, or import your student list from a spreadsheet.</p></field>
+    </record>
+    <record id="action_school_guardian" model="ir.actions.act_window">
+        <field name="name">Parents and Guardians</field>
+        <field name="res_model">school.guardian</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No parents or guardians yet</p>
+            <p>One guardian can have several children. Invite them to the portal from here.</p></field>
+    </record>
+
+    <!-- Admissions -->
+    <record id="view_school_admission_kanban" model="ir.ui.view">
+        <field name="name">school.admission.kanban</field>
+        <field name="model">school.admission</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" records_draggable="0" group_create="0" quick_create="0">
+                <templates>
+                    <t t-name="card">
+                        <field name="name" class="fw-bold fs-5"/>
+                        <div><field name="grade_id"/> · <field name="year_id"/></div>
+                        <div class="text-muted"><field name="guardian_name"/> <field name="guardian_phone"/></div>
+                        <footer><field name="activity_ids" widget="kanban_activity"/><field name="user_id" widget="many2one_avatar_user" class="ms-auto"/></footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="view_school_admission_list" model="ir.ui.view">
+        <field name="name">school.admission.list</field>
+        <field name="model">school.admission</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'lost'">
+                <field name="reference"/><field name="name"/><field name="grade_id"/><field name="year_id"/><field name="guardian_name"/>
+                <field name="guardian_phone"/><field name="source" optional="hide"/><field name="test_score" optional="hide"/>
+                <field name="user_id" widget="many2one_avatar_user" optional="show"/><field name="activity_ids" widget="list_activity"/>
+                <field name="state" widget="badge" decoration-success="state == 'enrolled'" decoration-info="state in ('applied', 'offered')"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_school_admission_form" model="ir.ui.view">
+        <field name="name">school.admission.form</field>
+        <field name="model">school.admission</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_apply" type="object" string="Application received" class="btn-primary" invisible="state != 'enquiry'"/>
+                    <button name="action_offer" type="object" string="Offer a seat" class="btn-primary" invisible="state != 'applied'"/>
+                    <button name="action_enrol" type="object" string="Enrol" class="btn-primary" invisible="state != 'offered'"/>
+                    <button name="action_close" type="object" string="Close" invisible="state not in ('enquiry', 'applied', 'offered')"/>
+                    <button name="action_reopen" type="object" string="Reopen" invisible="state != 'lost'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="enquiry,applied,offered,enrolled"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_student" type="object" class="oe_stat_button" icon="fa-user" string="Student" invisible="not student_id"/>
+                    </div>
+                    <field name="student_id" invisible="1"/>
+                    <field name="company_id" invisible="1"/>
+                    <field name="image_1920" widget="image" class="oe_avatar"/>
+                    <div class="oe_title"><h1><field name="name" placeholder="Child's full name" readonly="state == 'enrolled'"/></h1><field name="reference"/></div>
+                    <group>
+                        <group string="Application">
+                            <field name="year_id" readonly="state == 'enrolled'" options="{'no_create': True}"/>
+                            <field name="grade_id" readonly="state == 'enrolled'" options="{'no_create': True}"/>
+                            <field name="section_id" readonly="state == 'enrolled'" options="{'no_create': True}"/>
+                            <field name="source"/><field name="user_id"/>
+                            <field name="lost_reason" invisible="state != 'lost'"/>
+                        </group>
+                        <group string="Child">
+                            <field name="gender"/><field name="date_of_birth"/><field name="previous_school"/><field name="test_score"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="state == 'enrolled'"/>
+                        </group>
+                        <group string="Guardian">
+                            <field name="guardian_id" options="{'no_create': True}" readonly="state == 'enrolled'"/>
+                            <field name="guardian_relation"/>
+                            <field name="guardian_name" invisible="guardian_id"/>
+                            <field name="guardian_phone" widget="phone" invisible="guardian_id"/>
+                            <field name="guardian_email" widget="email" invisible="guardian_id"/>
+                        </group>
+                        <group string="Address" invisible="guardian_id"><field name="guardian_street"/><field name="guardian_city"/></group>
+                    </group>
+                    <group><field name="medical_alert" placeholder="Allergies, medicines and what to do in an emergency"/></group>
+                    <separator string="Documents"/>
+                    <field name="document_ids">
+                        <list editable="bottom">
+                            <field name="name"/><field name="description"/><field name="filename" column_invisible="True"/>
+                            <field name="file" filename="filename"/><field name="state"/>
+                        </list>
+                    </field>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_school_admission_search" model="ir.ui.view">
+        <field name="name">school.admission.search</field>
+        <field name="model">school.admission</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" filter_domain="['|', ('name', 'ilike', self), ('reference', 'ilike', self)]"/>
+                <field name="guardian_name" string="Guardian" filter_domain="['|', '|', ('guardian_name', 'ilike', self), ('guardian_phone', 'ilike', self), ('guardian_email', 'ilike', self)]"/>
+                <field name="grade_id"/>
+                <filter name="open" string="Open" domain="[('state', 'in', ('enquiry', 'applied', 'offered'))]"/>
+                <filter name="mine" string="Mine" domain="[('user_id', '=', uid)]"/>
+                <group>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_grade" string="Class" context="{'group_by': 'grade_id'}"/>
+                    <filter name="group_source" string="Source" context="{'group_by': 'source'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="view_school_admission_pivot" model="ir.ui.view">
+        <field name="name">school.admission.pivot</field>
+        <field name="model">school.admission</field>
+        <field name="arch" type="xml"><pivot><field name="grade_id" type="row"/><field name="state" type="col"/></pivot></field>
+    </record>
+    <record id="action_school_admission" model="ir.actions.act_window">
+        <field name="name">Admissions</field>
+        <field name="res_model">school.admission</field>
+        <field name="view_mode">kanban,list,form,pivot,activity</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Record the first enquiry</p>
+            <p>Follow each child from the first call to a seat. Enrol creates the student and the guardian for you.</p></field>
+    </record>
+
+    <record id="view_school_promotion_form" model="ir.ui.view">
+        <field name="name">school.promotion.form</field>
+        <field name="model">school.promotion</field>
+        <field name="arch" type="xml">
+            <form string="Move to the next year">
+                <field name="company_id" invisible="1"/>
+                <group>
+                    <group><field name="section_id" options="{'no_create': True}"/><field name="year_id" options="{'no_create': True}"/></group>
+                    <group><field name="target_section_id" options="{'no_create': True}"/><field name="repeat_section_id" options="{'no_create': True}"/></group>
+                </group>
+                <field name="line_ids"><list editable="bottom" create="0"><field name="student_id" readonly="1" force_save="1"/><field name="result"/></list></field>
+                <p class="text-muted">Students you remove from the list stay where they are. The old class stays in their class history.</p>
+                <footer><button name="action_promote" type="object" string="Move students" class="btn-primary"/><button special="cancel" string="Cancel" class="btn-secondary"/></footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_school_promotion" model="ir.actions.act_window">
+        <field name="name">Move to the Next Year</field>
+        <field name="res_model">school.promotion</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

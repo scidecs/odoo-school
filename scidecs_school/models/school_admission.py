@@ -18,10 +18,10 @@ class SchoolAdmission(models.Model):
 
     name = fields.Char(string="Child's name", required=True, tracking=True)
     reference = fields.Char(readonly=True, copy=False)
-    state = fields.Selection(STATES, default="enquiry", required=True, tracking=True, copy=False,
+    state = fields.Selection(STATES, string="Status", default="enquiry", required=True, tracking=True, copy=False,
                              group_expand=lambda self, states, domain, order=None: [key for key, _label in STATES])
     gender = fields.Selection(GENDERS)
-    date_of_birth = fields.Date()
+    date_of_birth = fields.Date(string="Date of birth")
     image_1920 = fields.Image(string="Photo", max_width=1024, max_height=1024)
     year_id = fields.Many2one("school.year", string="School year", required=True, check_company=True, tracking=True,
                               default=lambda self: self.env["school.year"]._current())
@@ -32,8 +32,8 @@ class SchoolAdmission(models.Model):
                                ("ad", "Advertisement"), ("event", "Event"), ("other", "Other")], default="visit")
     user_id = fields.Many2one("res.users", string="Handled by", default=lambda self: self.env.user, tracking=True,
                               domain="[('share', '=', False)]")
-    previous_school = fields.Char()
-    medical_alert = fields.Text()
+    previous_school = fields.Char(string="Previous school")
+    medical_alert = fields.Text(string="Medical alert")
     test_score = fields.Float(string="Entrance test score")
 
     guardian_id = fields.Many2one("school.guardian", string="Existing guardian", check_company=True,
@@ -46,7 +46,7 @@ class SchoolAdmission(models.Model):
     guardian_city = fields.Char(string="City")
 
     document_ids = fields.One2many("school.document", "admission_id", string="Documents")
-    lost_reason = fields.Char(tracking=True)
+    lost_reason = fields.Char(string="Lost reason", tracking=True)
     student_id = fields.Many2one("school.student", string="Student", readonly=True, copy=False)
 
     @api.model_create_multi

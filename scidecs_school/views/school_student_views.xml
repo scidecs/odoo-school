@@ -84,10 +84,10 @@
                             <field name="date_of_birth"/>
                             <field name="blood_group"/>
                             <field name="previous_school"/>
+                            <field name="medical_alert" placeholder="Allergies, medicines and what to do in an emergency"/>
                             <field name="company_id" groups="base.group_multi_company"/>
                         </group>
                     </group>
-                    <group><field name="medical_alert" placeholder="Allergies, medicines and what to do in an emergency"/></group>
                     <notebook>
                         <page string="Parents and guardians" name="guardians">
                             <field name="guardian_link_ids">
@@ -97,7 +97,7 @@
                                     <field name="phone" widget="phone"/>
                                     <field name="email" widget="email"/>
                                     <field name="is_primary"/>
-                                    <field name="portal_access"/>
+                                    <field name="portal_access" string="On portal"/>
                                 </list>
                             </field>
                         </page>
@@ -182,7 +182,7 @@
                     </group>
                     <separator string="Children"/>
                     <field name="link_ids" readonly="1">
-                        <list><field name="student_id"/><field name="relation"/><field name="is_primary"/><field name="portal_access"/></list>
+                        <list><field name="student_id"/><field name="relation"/><field name="is_primary"/><field name="portal_access" string="On portal"/></list>
                     </field>
                 </sheet>
             </form>
@@ -272,6 +272,7 @@
                         </group>
                         <group string="Child">
                             <field name="gender"/><field name="date_of_birth"/><field name="previous_school"/><field name="test_score"/>
+                            <field name="medical_alert" placeholder="Allergies, medicines and what to do in an emergency"/>
                             <field name="company_id" groups="base.group_multi_company" readonly="state == 'enrolled'"/>
                         </group>
                         <group string="Guardian">
@@ -283,7 +284,6 @@
                         </group>
                         <group string="Address" invisible="guardian_id"><field name="guardian_street"/><field name="guardian_city"/></group>
                     </group>
-                    <group><field name="medical_alert" placeholder="Allergies, medicines and what to do in an emergency"/></group>
                     <separator string="Documents"/>
                     <field name="document_ids">
                         <list editable="bottom">
